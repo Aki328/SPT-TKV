@@ -1,5 +1,7 @@
 # King（SPT-TKV）
 
+[![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC_BY--NC_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc/4.0/)
+
 King 是面向《逃离塔科夫》离线版（SPT / PVE 模式，适配版本 `1.4.0.49629`）的内存加载辅助工具集，包含游戏内功能插件 `TarkovAddons`、反射注入模块 `TarkovLauncherBypass` 以及 WinForms 单文件启动器。
 
 ## 功能特性
@@ -104,3 +106,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File ./launcher/build.ps1
   - 依赖 Unity 资产包落盘加载的 `chams`（材质透视）默认关闭，人物与物资方框透视等常规 ESP 功能正常。
   - 地图瓦片缓存、价格缓存网络落盘和运行日志默认关闭；配置修改重启后恢复默认。
 - **模块 TLS 限制**：由于 DLL 通过反射映射而非系统加载器加载，原生 DLL 使用静态链接 CRT，线程局部状态通过 FLS 管理。
+
+## 开源协议
+
+本项目采用 [CC BY-NC 4.0](LICENSE)（署名-非商业性使用 4.0 国际）协议发布。
+
+- 你可以自由分享、修改与再分发本项目内容。
+- **仅限非商业用途**：不得将本项目或其衍生作品用于商业售卖、付费定制或牟利。
+- 转载或修改时请保留原作者署名（Aki328）与本许可证说明。
+- 第三方组件（如 	a_source/external/ 下的 SafetyHook、Zydis、imgui、nlohmann/json、Tracy 等）仍遵循其各自原有的开源许可证。
