@@ -329,8 +329,5 @@ E:\steam\steamapps\common\Escape from Tarkov\launcher\tarkovaddons_launcher_log.
 
 ## 相关文档
 
-- [当前进度与交接文档](docs/2026-12-29_当前进度与交接文档.md)
-- [1.4.0.49629 启动崩溃修复记录](docs/49629启动崩溃修复记录.md)
-- [局外启动器交接文档](docs/局外启动器交接文档.md)
-- [符号索引](docs/SYMBOL_MAP.md)
-- [stage1 行为注记](docs/stage1_behavior_notes.md)
+- [项目文档索引](docs/README.md)
+- [启动器说明](launcher/README.md)
