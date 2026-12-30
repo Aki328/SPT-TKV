@@ -1,0 +1,754 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Prod no aimbot|x64">
+      <Configuration>Prod no aimbot</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Prod|x64">
+      <Configuration>Prod</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>15.0</VCProjectVersion>
+    <ProjectGuid>{C365678D-1FD5-4C19-AD15-0E91A1FB4076}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>TarkovAddons</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Prod|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Prod no aimbot|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Prod|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Prod no aimbot|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros">
+    <TargetName>TarkovAddons</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <!-- stdcpp23 -> /std:c++23preview on MSVC 19.51, which reports _MSVC_LANG=202302.
+           Set HERE, unconditionally, because it is a project-wide requirement rather than a
+           per-configuration preference: the shared external/safetyhook needs std::expected (C++23), and
+           that .cpp is in the ClCompile list for every configuration. It used to be declared
+           per-config, which meant a configuration that forgot it fell back to the toolset
+           default of C++14 (_MSVC_LANG=201402) - a different language dialect, not merely a
+           slower build, and one that fails only where safetyhook is reached.
+           The per-config entries are left in place; they now agree with this default. -->
+      <LanguageStandard>stdcpp23</LanguageStandard>
+      <!-- /FS: serialize writes to shared vc*.pdb (avoids C1041 with parallel CL /MP) -->
+      <!-- /bigobj: large TUs (map_editor, menu, EspModule headers) exceed COFF section limit (C1128) -->
+      <!-- /Zc:__cplusplus: without it MSVC reports __cplusplus as 199711 regardless of /std.
+           That is a lie the preprocessor acts on: external/nlohmann/json.hpp selects its feature
+           set from __cplusplus >= 201402L, so it was taking pre-C++14 branches while the project
+           compiled as C++23. json.hpp is included by 6 compiled TUs/headers (i18n.cpp,
+           map_editor.cpp, compatibility_profile.cpp, item_pricing.h, minimap.h, EspModule.h). -->
+      <AdditionalOptions>/utf-8 /FS /bigobj /Zc:__cplusplus %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Prod|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <OutDir>$(SolutionDir)out\prod\with_aimbot\</OutDir>
+    <!-- IntDir pinned explicitly rather than left to the toolset default. The default for this
+         project resolved to "$(ProjectName)\$(Platform)\$(Configuration)", and since the
+         project directory is itself named TarkovAddons that produced a doubled
+         TarkovAddons\TarkovAddons\x64\Prod\. The other two projects defaulted to the clean
+         $(Platform)\$(Configuration), so pinning the same value here makes all three agree and
+         keeps .obj/.tlog out of the deploy folder in OutDir. -->
+    <IntDir>$(Platform)\$(Configuration)\</IntDir>
+    <TargetDir>$(IntDir)</TargetDir>
+    <ClangTidyChecks>-*</ClangTidyChecks>
+    <ClangTidyToolPath>C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\Llvm\x64\bin</ClangTidyToolPath>
+    <MaxNumberOfProcesses>0</MaxNumberOfProcesses>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Prod no aimbot|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <OutDir>$(SolutionDir)out\prod\no_aimbot\</OutDir>
+    <IntDir>$(Platform)\$(Configuration)\</IntDir>
+    <TargetDir>$(IntDir)</TargetDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <!-- stdcpp23: the shared external/safetyhook requires std::expected. -->
+      <LanguageStandard>stdcpp23</LanguageStandard>
+      <SDLCheck>true</SDLCheck>
+      <!-- TRACY_ENABLE: profiler server, started at runtime by util/tracy_bridge.h.
+           ONLY_LOCALHOST + NO_BROADCAST: bind 127.0.0.1 and skip LAN client
+           discovery, so the profiler is not reachable or advertised off-box.
+           All four x64 configs define these; the two Prods since 2026-10-10
+           (restored after the 2026-10-08 revert — see the Prod|x64 block for the
+           whole history). -->
+      <PreprocessorDefinitions>_DEBUG;TRACY_ENABLE;TRACY_CALLSTACK=0;TRACY_MANUAL_LIFETIME;TRACY_ONLY_LOCALHOST;TRACY_NO_BROADCAST;CPPDYNAMICLIBRARYTEMPLATE_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeaderFile>common.h</PrecompiledHeaderFile>
+      <!-- No external\detours entry: Detours is gone, and the directory does not exist. -->
+      <!-- $(MSBuildThisFileDirectory)..\external resolves <nlohmann/json.hpp> from the shared
+           root external/ (nlohmann was moved there so TarkovLauncherBypass no longer has to
+           include across into this project's tree). The $(ProjectDir)external* entries are
+           this project's own vendored libs and are unrelated. -->
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)include;$(MSBuildThisFileDirectory)..\external;$(ProjectDir)external;$(ProjectDir)external/imgui;$(ProjectDir)external/tracy</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AssemblyLinkResource>
+      </AssemblyLinkResource>
+      <AdditionalDependencies>winhttp.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <!-- stdcpp23: the shared external/safetyhook requires std::expected. -->
+      <LanguageStandard>stdcpp23</LanguageStandard>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <!-- Tracy enabled here too, not just Debug: profiling is only meaningful in an
+           optimised build. See the Debug|x64 block for the define rationale. -->
+      <PreprocessorDefinitions>INCLUDE_AIMBOT;NDEBUG;TRACY_ENABLE;TRACY_CALLSTACK=0;TRACY_MANUAL_LIFETIME;TRACY_ONLY_LOCALHOST;TRACY_NO_BROADCAST;CPPDYNAMICLIBRARYTEMPLATE_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeaderFile>common.h</PrecompiledHeaderFile>
+      <!-- $(MSBuildThisFileDirectory)..\external resolves <nlohmann/json.hpp> from the shared
+           root external/ (nlohmann was moved there so TarkovLauncherBypass no longer has to
+           include across into this project's tree). The $(ProjectDir)external* entries are
+           this project's own vendored libs and are unrelated. -->
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)include;$(MSBuildThisFileDirectory)..\external;$(ProjectDir)external;$(ProjectDir)external/imgui;$(ProjectDir)external/tracy</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>winhttp.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Prod|x64'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <!-- TRACY_ENABLE IS defined here on purpose: we want profiles of the SHIPPING
+           build, not of Release. Still inert until Start Profiler is pressed
+           (TRACY_MANUAL_LIFETIME), so this does not by itself start a thread or a socket.
+           REVERTIBLE BY DESIGN, and it has already been round-tripped once: enabled
+           2026-10-03, dropped 2026-10-08 in d6aa4e83a (the planned revert, which left
+           the sentence above still saying "IS defined here" while the defines were
+           gone), restored 2026-10-10 on request. Re-revert by dropping these five
+           defines, and do not leave a comment behind that contradicts the list.
+
+           CORRECTION (2026-10-03): an earlier revision of this comment ended "The other
+           Prod config (Prod no aimbot|x64) still has TRACY_ENABLE absent." That was
+           already false — that config carries TRACY_ENABLE too (its own
+           PreprocessorDefinitions omit INCLUDE_AIMBOT, not TRACY_ENABLE), and both built
+           DLLs contain the "Start Profiler" string. tools/tracy/README.md separately
+           claimed no Prod config has a profiler at all, which had gone stale the same
+           way. Do not trust either document over the artefact; the check is in
+           tools/tracy/README.md. -->
+      <PreprocessorDefinitions>INCLUDE_AIMBOT;NDEBUG;TRACY_ENABLE;TRACY_CALLSTACK=0;TRACY_MANUAL_LIFETIME;TRACY_ONLY_LOCALHOST;TRACY_NO_BROADCAST;CPPDYNAMICLIBRARYTEMPLATE_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeaderFile>common.h</PrecompiledHeaderFile>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <!-- external/tracy: needed to resolve util/tracy_bridge.h's "tracy/Tracy.hpp". -->
+      <!-- $(MSBuildThisFileDirectory)..\external resolves <nlohmann/json.hpp> from the shared
+           root external/ (nlohmann was moved there so TarkovLauncherBypass no longer has to
+           include across into this project's tree). The $(ProjectDir)external* entries are
+           this project's own vendored libs and are unrelated. -->
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)include;$(MSBuildThisFileDirectory)..\external;$(ProjectDir)external;$(ProjectDir)external/imgui;$(ProjectDir)external/tracy</AdditionalIncludeDirectories>
+      <!-- PDB instead of .map (2026-09-29). This replaced
+           DebugInformationFormat=None, whose stated justification was "avoids C1041 when
+           vc*.pdb is locked (VS/antivirus/parallel CL)". C1041 comes from *parallel* cl.exe
+           processes contending on the shared vc*.pdb; /FS is already applied unconditionally
+           (AdditionalOptions above) precisely to serialise that, and MultiProcessorCompilation
+           is set to false two lines below, so there is only ever one cl.exe writing the PDB.
+           The setting disabled the PDB to avoid a problem the adjacent line had already made
+           impossible.
+
+           Cost of not having it: the 2026-09-29 23:01 crash could be attributed to a .obj
+           (i18n.obj) but the *function* was unknowable, because a .map only carries PUBLIC
+           symbols and a static/internal function has none. Nearest-preceding-public-symbol
+           is a guess, and std::string::Find_last is a COMDAT shared across TUs, so even the
+           attribution is weak. A PDB has every function and the line, which is the difference
+           between "not optics" and a named function. A .map can no longer be produced from
+           this config (GenerateMapFile removed below); Release|x64 is the untouched
+           PDB-emitting config and was the reference for this change. -->
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>false</MultiProcessorCompilation>
+      <LanguageStandard_C>stdclatest</LanguageStandard_C>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <!-- BOTH /DEBUG and /MAP. Deliberate, and not to be re-litigated.
+           They are not alternatives; they answer different questions, and this comment exists
+           because the setting was changed twice in one evening (map -> PDB, then back) and
+           each change was right for only half the reason.
+
+             .pdb  31 MB  every function including static/internal, plus file and line. What a
+                    debugger wants, and it is machine-readable here: the pure-Python package
+                    `purelypdb` (pip install purelypdb) parses a native MSF PDB with no other
+                    tooling and resolves bare crash RVAs to function names. Verified 2026-09-30:
+                    it took three separate crashes to named functions that the .map could not
+                    name at all.
+             .map  7 MB   public symbols PLUS the .obj each symbol came from, parseable with
+                    nothing but the shell. Needs no interpreter and no package, so it is the
+                    fallback when purelypdb is not installed, and it is the only thing that
+                    works on a box with neither Python nor network.
+
+           Earlier revision of this comment claimed there was no PDB reader on this machine. That
+           was wrong: it had only checked for native tools (llvm-pdbutil, cvdump, dia2dump, the
+           DIA SDK, all genuinely absent) and did not consider a pip package. A related claim,
+           that a .map could not be derived on demand because the .obj files were MSVC IL, was
+           true only while WholeProgramOptimization set /GL; /LTCG and /GL were removed 2026-11-30,
+           so the objects are native COMDATs again.
+
+           RULE: emit both, because they answer different questions and have different failure
+           modes. If someone proposes dropping either, the answer is the paragraph above, not a
+           preference. -->
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <!-- /LTCG is deliberately ABSENT (2026-11-30): its single-threaded
+           whole-program code generation Pass 1 stalls the machine (53.4 s of a
+           53.7 s link by /TIME), and its compile-time pair /GL was removed from
+           WholeProgramOptimization for the same reason. /OPT:ICF and /OPT:REF
+           stay; ICF is what tools/map_icf.py proves the folded functions with,
+           and it cost 0.11 s. The RSDS CodeView record stays valid without
+           /LTCG because the objects are native COMDATs again, not MSIL. -->
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(IntDir)$(TargetName).map</MapFileName>
+      <OutputFile>$(IntDir)$(TargetName)$(TargetExt)</OutputFile>
+      <AdditionalDependencies>winhttp.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Prod no aimbot|x64'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <!-- Tracy enabled here for the same reason as Prod|x64: profiles of the shipped
+           build. See that block for the rationale, the history, and how to revert. -->
+      <PreprocessorDefinitions>NDEBUG;TRACY_ENABLE;TRACY_CALLSTACK=0;TRACY_MANUAL_LIFETIME;TRACY_ONLY_LOCALHOST;TRACY_NO_BROADCAST;CPPDYNAMICLIBRARYTEMPLATE_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeaderFile>common.h</PrecompiledHeaderFile>
+      <LanguageStandard>stdcpp23</LanguageStandard>
+      <!-- external/tracy: needed to resolve util/tracy_bridge.h's "tracy/Tracy.hpp". -->
+      <!-- $(MSBuildThisFileDirectory)..\external resolves <nlohmann/json.hpp> from the shared
+           root external/ (nlohmann was moved there so TarkovLauncherBypass no longer has to
+           include across into this project's tree). The $(ProjectDir)external* entries are
+           this project's own vendored libs and are unrelated. -->
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)include;$(MSBuildThisFileDirectory)..\external;$(ProjectDir)external;$(ProjectDir)external/imgui;$(ProjectDir)external/tracy</AdditionalIncludeDirectories>
+      <!-- Same change as Prod|x64: PDB instead of no debug info, so the two shipping configs
+           are equally diagnosable. This config never had GenerateMapFile, so it was the
+           harder one to symbolise from: a crash in the no-aimbot build had nothing at all. -->
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>false</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <!-- Same rule as Prod|x64: emit BOTH the .pdb and the .map. This config had neither a
+           GenerateMapFile nor a PDB until 2026-09-30, so a crash in the no-aimbot build had no
+           symbol source of any kind. See the Prod|x64 Link block for why both. -->
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <!-- /LTCG is deliberately ABSENT (2026-11-30): its single-threaded
+           whole-program code generation Pass 1 stalls the machine (53.4 s of a
+           53.7 s link by /TIME), and its compile-time pair /GL was removed from
+           WholeProgramOptimization for the same reason. /OPT:ICF and /OPT:REF
+           stay; ICF is what tools/map_icf.py proves the folded functions with,
+           and it cost 0.11 s. The RSDS CodeView record stays valid without
+           /LTCG because the objects are native COMDATs again, not MSIL. -->
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(IntDir)$(TargetName).map</MapFileName>
+      <OutputFile>$(IntDir)$(TargetName)$(TargetExt)</OutputFile>
+      <AdditionalDependencies>winhttp.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <!-- ===================================================================
+       Deploy payload. One unconditional step for all four configurations.
+
+       WHY lang\ and maps\ ARE NO LONGER COPIED
+       Both are compiled into the DLL as RCDATA by
+       assets/menu_background.rc, which sits in an unconditional
+       <ResourceCompile> ItemGroup below, so they exist in every build:
+         - lang: 19 files as RCDATA 1300-1318. util/i18n.cpp reads the
+           compiled copy FIRST and only falls back to a disk path named by
+           langDir= in launcher.cfg, for a locale the binary does not carry.
+           An out\lang folder is therefore never read.
+         - maps: 22 files as RCDATA 1200-1221, matching the 22-entry
+           embedded_map_asset table in module/minimap.h exactly.
+           ensure_embedded_maps_available() unpacks them to
+           %APPDATA%\TarkovAddons\maps on first run.
+       Copying them was pure payload duplication, and the two Prod steps had
+       already drifted: one read $(SolutionDir)assets\maps and the other
+       $(SolutionDir)..\..\maps, a path that no longer exists and so
+       silently did nothing.
+
+       WHAT IS ACTUALLY NEEDED BESIDE THE DLL
+         launcher.cfg    read by i18n (langDir), by il2cpp_offsets' legacy
+                         fallback, and by TarkovLauncherBypass
+         offsets.cfg     legacy IL2CPP fallback when no compatibility profile
+         patterns.cfg    same, and it overrides individual signatures
+       compatibility/profiles\** is already handled by the Content item below,
+       which is also unconditional.
+
+       Debug and Release previously had NO post-build step at all, so they
+       shipped none of the above. This block closes that gap.
+       =================================================================== -->
+  <ItemDefinitionGroup>
+    <PostBuildEvent>
+      <Command>rem ---------------------------------------------------------------------
+rem Deploy layout. Four DLLs at the top, everything they read or write in ta\:
+rem
+rem   &lt;deploy&gt;\
+rem       TarkovAddons.dll  TarkovAddons.dll
+rem       TarkovLauncherBypass.dll  vk_swiftshader.dll
+rem       ta\
+rem           compatibility\profiles\   per-build IL2CPP manifest
+rem           launcher.cfg                 shared config (also read by the bypass)
+rem           offsets.cfg                  legacy IL2CPP fallback
+rem           patterns.cfg                 signature overrides
+rem           maps\                         built-in minimap assets, unpacked at runtime from
+rem                                       RCDATA 1200-1221 (NOT deployed -- see below)
+rem           configs\                     the user's own settings (written at runtime)
+rem           tarkov_prices.json           item price cache (written at runtime)
+rem
+rem Logs deliberately stay NEXT TO THE DLL rather than in ta\: they are diagnostic
+rem output, and "send me the log next to TarkovAddons.dll" is a request anyone can
+rem act on. The Debug Log panel reads that same path.
+rem
+rem lang\ is deliberately NOT copied. All 19 locale files are compiled into every
+rem configuration as RCDATA 1300-1318 by menu_background.rc, and load_locale_file
+rem reads the compiled copy FIRST, needing no filesystem access at all. The only
+rem disk path left is the explicit `langDir=` key in launcher.cfg, consulted solely
+rem for a custom locale the binary does not carry. Copying the folder every build
+rem was pure payload, and the comment previously here described it as a fallback
+rem for when the resource section failed -- which the runtime diagnostic directly
+rem contradicts, telling users that dropping in a lang folder will not help.
+rem ---------------------------------------------------------------------
+rem Prod links straight into OutDir while Debug/Release default IntDir and OutDir to
+rem the same folder, so copying unconditionally would copy a file onto itself.
+rem copy returns errorlevel 1 in that case, which would abort the rest.
+if not "$(IntDir)$(TargetFileName)"=="$(OutDir)$(TargetFileName)" (
+copy /Y "$(IntDir)$(TargetFileName)" "$(OutDir)$(TargetFileName)"
+if errorlevel 1 echo WARNING: Cannot update "$(OutDir)$(TargetFileName)" - file is locked. Close Escape from Tarkov and rebuild, or copy manually from "$(IntDir)$(TargetFileName)"
+)
+rem The .pdb is NOT copied: MSBuild already writes it to $(OutDir) beside the DLL, because
+rem DebugInformationFormat=ProgramDatabase puts it there.
+rem The .map IS copied, and deliberately so. GenerateMapFile writes to $(IntDir) while the DLL
+rem goes to $(OutDir), so without this line the map would never reach the deploy folder, and it
+rem is the ONLY symbol source that can be read on this machine (no llvm-pdbutil, no cvdump, no
+rem DIA SDK). Prod is the build that reaches a box where nobody rebuilds, so both have to travel
+rem with it. See the Prod|x64 Link block for the full reasoning.
+if exist "$(IntDir)$(TargetName).map" copy /Y "$(IntDir)$(TargetName).map" "$(OutDir)$(TargetName).map"
+if not exist "$(OutDir)ta" mkdir "$(OutDir)ta"
+if exist "$(ProjectDir)launcher.cfg" copy /Y "$(ProjectDir)launcher.cfg" "$(OutDir)ta\launcher.cfg"
+if exist "$(ProjectDir)offsets.cfg" copy /Y "$(ProjectDir)offsets.cfg" "$(OutDir)ta\offsets.cfg"
+if exist "$(ProjectDir)patterns.cfg" copy /Y "$(ProjectDir)patterns.cfg" "$(OutDir)ta\patterns.cfg"
+rem configs\ is created on demand by module_paths::ensure_config_directory_wide()
+rem on first save, so nothing needs to deploy it. Pre-creating an empty folder
+rem here would only paper over a permissions problem at first run instead of
+rem at deploy time.
+rem The maps are NOT deployed. They are compiled into the DLL as RCDATA 1200-1221
+rem and unpacked to ta\maps at runtime, which is the single mechanism.
+rem
+rem This copy used to sit here alongside that unpack writing the same directory
+rem with trunc, so the two were indistinguishable on disk -- you could not tell
+rem from a deployed folder which mechanism had served a file. That ambiguity is
+rem how a total RCDATA failure (pe_resource was asking the game executable for
+rem our own resources) went unnoticed for so long: the deployed copies quietly
+rem did the work and the log filled with warnings nobody acted on. The unpack
+rem also reports itself, so removing the copy makes that report trustworthy
+rem rather than masked. See CLEANUP_AUDIT.md 16.</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <!-- Compatibility profiles ship beside the DLL for EVERY configuration. Previously the
+       copy lived only in the two Prod post-build steps, so Debug/Release silently shipped no
+       profile and the runtime quietly fell back to the legacy offsets.cfg/patterns.cfg path.
+       MSBuildThisFileDirectory is used instead of SolutionDir so this also resolves when the
+       .vcxproj is built directly rather than through the .sln. -->
+  <ItemGroup>
+    <Content Include="$(MSBuildThisFileDirectory)..\compatibility\profiles\**\manifest.json">
+      <Link>ta\compatibility\profiles\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Visible>false</Visible>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="assets\menu_background.rc">
+      <!-- The .rc EMBEDS lang\*.json as RCDATA 1300-1318, but rc.exe reports
+           no dependency on them, so editing a translation does not re-run the
+           resource step and the .res is reused. Measured on the CMake tree:
+           the .res was dated 2026-10-09, lang\*.json was edited 2026-10-10, and
+           the DLL relinked 2026-10-11 still carrying the 2026-10-08 snapshot
+           (712 keys), so container_chams_cb and the whole AI-Limit set rendered
+           as the raw key via tr()'s `return key` fallback. The same hole is
+           here; this is its MSBuild fix. See tools/verify/verify_lang_embedded.py.
+           No double hyphens: an XML comment may not contain them. -->
+      <AdditionalDependencies>$(MSBuildThisFileDirectory)lang\*.json;%(AdditionalDependencies)</AdditionalDependencies>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The /Yc carrier. Its only job is to be the TU that writes the PCH;
+         the content lives in include/common.h. Renamed from pch.h/pch.cpp when
+         the project moved to CMake (e605d6395 deleted both, and left this
+         ClCompile entry pointing at a file that no longer existed, which broke
+         every MSBuild build with C1083).
+         PrecompiledHeaderFile stays the bare "common.h", not a path: MSVC
+         matches /Yu against the name in the flag, not the resolved path, and
+         every TU says #include "common.h" on line 1. -->
+    <ClCompile Include="pch.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="dllmain.cpp" />
+    <ClCompile Include="il2cpp\compatibility_profile.cpp" />
+    <ClCompile Include="external\imgui\imgui.cpp">
+      <!-- Vendored/imported: builds without the project PCH on purpose. -->
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="external\imgui\imgui_draw.cpp">
+      <!-- Vendored/imported: builds without the project PCH on purpose. -->
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="external\imgui\imgui_impl_dx11.cpp">
+      <!-- Vendored/imported: builds without the project PCH on purpose. -->
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="external\imgui\imgui_impl_dx12.cpp">
+      <!-- Vendored/imported: builds without the project PCH on purpose. -->
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="external\imgui\imgui_impl_win32.cpp">
+      <!-- Vendored/imported: builds without the project PCH on purpose. -->
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="external\imgui\imgui_stdlib.cpp">
+      <!-- Vendored/imported: builds without the project PCH on purpose. -->
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="external\imgui\imgui_tables.cpp">
+      <!-- Vendored/imported: builds without the project PCH on purpose. -->
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="external\imgui\imgui_widgets.cpp">
+      <!-- Vendored/imported: builds without the project PCH on purpose. -->
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\external\safetyhook\safetyhook.cpp">
+      <!-- Vendored/imported: builds without the project PCH on purpose. -->
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\external\safetyhook\Zydis.c">
+      <!-- Vendored/imported: builds without the project PCH on purpose. -->
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <!-- Tracy profiler server. Compiled in EVERY config on purpose: all four x64
+         configs currently define TRACY_ENABLE (see the per-config comments), and the
+         whole file body sits behind #ifdef TRACY_ENABLE, so a config that stopped
+         defining it would preprocess this to an empty TU instead of failing. That
+         keeps the build graph config-independent and means no source file needs an
+         #ifdef around its call sites. -->
+    <ClCompile Include="external\tracy\TracyClient.cpp">
+      <!-- Vendored/imported: builds without the project PCH on purpose. -->
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="gui\dxhook\dxhook.cpp" />
+    <ClCompile Include="gui\menu\menu.cpp" />
+    <ClCompile Include="module\hotkeys_register.cpp" />
+    <ClCompile Include="module\esp_text.cpp" />
+    <ClCompile Include="util\i18n.cpp" />
+    <ClCompile Include="util\tracy_bridge.cpp" />
+    <ClCompile Include="util\logger.cpp" />
+    <!-- C1128: map_editor.cpp exceeds COFF section limit without /bigobj -->
+    <ClCompile Include="util\map_editor.cpp">
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="util\svg_raster_map.cpp" />
+    <ClCompile Include="util\tile_raster_map.cpp" />
+    <ClCompile Include="module\impl\DoorsModule.cpp" />
+    <ClCompile Include="module\impl\AntiAfkModule.cpp" />
+    <ClCompile Include="module\impl\GameBackgroundModule.cpp" />
+    <ClCompile Include="module\impl\HideoutGymModule.cpp" />
+    <ClCompile Include="config\ActionRowValue.cpp" />
+    <ClCompile Include="config\CountedActionRowValue.cpp" />
+    <ClCompile Include="config\CheckboxValue.cpp" />
+    <ClCompile Include="config\ColorpickerValue.cpp" />
+    <ClCompile Include="config\CompactTextboxValue.cpp" />
+    <ClCompile Include="config\ConfigValue.cpp" />
+    <ClCompile Include="config\FavoritesValue.cpp" />
+    <ClCompile Include="config\FloatSliderEditableValue.cpp" />
+    <ClCompile Include="config\InfoDrawValue.cpp" />
+    <ClCompile Include="config\IntSliderEditableValue.cpp" />
+    <ClCompile Include="config\IntTextboxValue.cpp" />
+    <ClCompile Include="config\ItemSearchValue.cpp" />
+    <ClCompile Include="config\HandbookCategorySelectValue.cpp" />
+    <ClCompile Include="config\LanguageSelectValue.cpp" />
+    <ClCompile Include="config\MenuSectionValue.cpp" />
+    <ClCompile Include="config\PublishedCheckboxValue.cpp" />
+    <ClCompile Include="config\PublishedSelectValue.cpp" />
+    <ClCompile Include="config\SidequestSelectValue.cpp" />
+    <ClCompile Include="config\SelectValue.cpp" />
+    <ClCompile Include="config\SeparatorValue.cpp" />
+    <ClCompile Include="config\TextboxValue.cpp" />
+    <ClCompile Include="il2cpp\Il2CppObjectInstance.cpp" />
+    <ClCompile Include="il2cpp\unity.cpp" />
+    <ClCompile Include="module\Module.cpp" />
+    <ClCompile Include="module\ModuleManager.cpp" />
+    <ClCompile Include="module\QueuedAction.cpp" />
+    <ClCompile Include="module\always_on.cpp" />
+    <ClCompile Include="module\hideout_reflection.cpp" />
+    <ClCompile Include="module\impl\WeaponModule.cpp" />
+    <ClCompile Include="module\impl\WeatherModule.cpp" />
+    <ClCompile Include="module\impl\AimbotModule.cpp" />
+    <ClCompile Include="module\impl\FavoritesModule.cpp" />
+    <ClCompile Include="module\impl\MinimapModule.cpp" />
+    <ClCompile Include="module\impl\WatermarkModule.cpp" />
+    <ClCompile Include="module\impl\ExperienceEditorModule.cpp" />
+    <ClCompile Include="module\impl\ItemSpawnerBridgeModule.cpp" />
+    <ClCompile Include="module\impl\ProfileModifiersModule.cpp" />
+    <ClCompile Include="module\impl\AmmoHudModule.cpp" />
+    <ClCompile Include="module\impl\AppearanceModule.cpp" />
+    <ClCompile Include="module\impl\HideoutAutomationModule.cpp" />
+    <ClCompile Include="module\impl\RaidDashboardModule.cpp" />
+    <ClCompile Include="module\impl\MapEditorModule.cpp" />
+    <ClCompile Include="module\impl\MapModule.cpp" />
+    <ClCompile Include="module\impl\QuestModule.cpp" />
+    <ClCompile Include="module\impl\ItemModule.cpp" />
+    <ClCompile Include="module\impl\ChamsModule.cpp" />
+    <ClCompile Include="module\impl\LootTeleportModule.cpp" />
+    <ClCompile Include="module\impl\AiLimitModule.cpp" />
+    <ClCompile Include="module\impl\BotBehaviorModule.cpp" />
+    <ClCompile Include="module\impl\ConfigModule.cpp" />
+    <ClCompile Include="module\impl\WeaponBuilderModule.cpp" />
+    <ClCompile Include="module\impl\PlayerModule.cpp" />
+    <ClCompile Include="module\impl\PlayerActionsModule.cpp" />
+    <ClCompile Include="module\impl\TeleportModule.cpp" />
+    <ClCompile Include="module\impl\TestingModule.cpp" />
+    <ClCompile Include="module\impl\HideoutModule.cpp" />
+    <ClCompile Include="module\impl\IcebreakerScenarioModule.cpp" />
+    <ClCompile Include="module\impl\CutsceneTheaterModule.cpp" />
+    <ClCompile Include="module\impl\SeasonalPerksModule.cpp" />
+    <ClCompile Include="module\impl\SptBugfixesModule.cpp" />
+    <ClCompile Include="module\impl\InventoryEditorModule.cpp" />
+    <ClCompile Include="module\impl\WorldModule.cpp" />
+    <ClCompile Include="module\impl\EspModule.cpp" />
+    <ClCompile Include="module\optics_lens_pipeline.cpp" />
+    <ClCompile Include="util\Config.cpp" />
+    <ClCompile Include="util\linalg.cpp" />
+    <ClCompile Include="gui\menu\imgui_addons.cpp" />
+    <ClCompile Include="module\be_stage.cpp" />
+    <ClCompile Include="module\common_hooks.cpp" />
+    <ClCompile Include="util\globals.cpp" />
+    <ClCompile Include="util\scan.cpp" />
+    <ClCompile Include="util\utils.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="module\always_on_deprecated.h" />
+    <ClInclude Include="module\be_stage.h" />
+    <ClInclude Include="module\optics_lens_pipeline.h" />
+    <ClInclude Include="module\production_panel_probe.h" />
+    <ClInclude Include="include\common.h" />
+    <ClInclude Include="assets\asset_bundles.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)..\external\safetyhook\safetyhook.hpp" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)..\external\safetyhook\Zydis.h" />
+    <ClInclude Include="module\impl\DoorsModule.h" />
+    <ClInclude Include="module\impl\ExperienceEditorModule.h" />
+    <ClInclude Include="module\impl\FavoritesModule.h" />
+    <ClInclude Include="module\impl\HideoutModule.h" />
+    <ClInclude Include="module\impl\HideoutAutomationModule.h" />
+    <ClInclude Include="module\hideout_reflection.h" />
+    <ClInclude Include="module\impl\IcebreakerScenarioModule.h" />
+    <ClInclude Include="module\impl\CutsceneTheaterModule.h" />
+    <ClInclude Include="module\impl\SeasonalPerksModule.h" />
+    <ClInclude Include="module\impl\SptBugfixesModule.h" />
+    <ClInclude Include="module\spt_bugfixes.h" />
+    <ClInclude Include="module\spt_tripwire_patches.h" />
+    <ClInclude Include="module\spt_cutscene_skip_patches.h" />
+    <ClInclude Include="module\spt_loot_container_patch.h" />
+    <ClInclude Include="module\spt_electrical_cabinet_patch.h" />
+    <ClInclude Include="module\cutscene_api.h" />
+    <ClInclude Include="module\impl\ItemSpawnerBridgeModule.h" />
+    <ClInclude Include="module\impl\LootTeleportModule.h" />
+    <ClInclude Include="module\impl\BotBehaviorModule.h" />
+    <ClInclude Include="module\impl\ProfileModifiersModule.h" />
+    <ClInclude Include="module\impl\RaidDashboardModule.h" />
+    <ClInclude Include="module\impl\TeleportModule.h" />
+    <ClInclude Include="module\impl\TestingModule.h" />
+    <ClInclude Include="module\impl\WeaponBuilderModule.h" />
+    <ClInclude Include="module\item_categories.h" />
+    <ClInclude Include="module\QueuedAction.h" />
+    <ClInclude Include="util\Config.h" />
+    <ClInclude Include="config\ActionRowValue.h" />
+    <ClInclude Include="config\CountedActionRowValue.h" />
+    <ClInclude Include="config\CheckboxValue.h" />
+    <ClInclude Include="config\CompactTextboxValue.h" />
+    <ClInclude Include="config\ColorpickerValue.h" />
+    <ClInclude Include="config\ConfigValue.h" />
+    <ClInclude Include="config\InfoDrawValue.h" />
+    <ClInclude Include="config\IntSliderEditableValue.h" />
+    <ClInclude Include="config\MenuSectionValue.h" />
+    <ClInclude Include="config\PublishedCheckboxValue.h" />
+    <ClInclude Include="config\PublishedSelectValue.h" />
+    <ClInclude Include="config\IntTextboxValue.h" />
+    <ClInclude Include="config\ItemSearchValue.h" />
+    <ClInclude Include="config\HandbookCategorySelectValue.h" />
+    <ClInclude Include="config\LanguageSelectValue.h" />
+    <ClInclude Include="config\SidequestSelectValue.h" />
+    <ClInclude Include="config\SelectValue.h" />
+    <ClInclude Include="config\SeparatorValue.h" />
+    <ClInclude Include="config\TextboxValue.h" />
+    <ClInclude Include="external\imgui\imconfig.h" />
+    <ClInclude Include="external\imgui\imgui.h" />
+    <ClInclude Include="external\imgui\imgui_impl_dx11.h" />
+    <ClInclude Include="external\imgui\imgui_impl_dx12.h" />
+    <ClInclude Include="external\imgui\imgui_impl_win32.h" />
+    <ClInclude Include="external\imgui\imgui_internal.h" />
+    <ClInclude Include="external\imgui\imgui_stdlib.h" />
+    <ClInclude Include="external\imgui\imstb_rectpack.h" />
+    <ClInclude Include="external\imgui\imstb_textedit.h" />
+    <ClInclude Include="external\imgui\imstb_truetype.h" />
+    <ClInclude Include="gui\dxhook\dxhook.h" />
+    <ClInclude Include="gui\menu\card_fold_state.h" />
+    <ClInclude Include="gui\menu\imgui_addons.h" />
+    <ClInclude Include="gui\menu\menu.h" />
+    <ClInclude Include="gui\menu\menu_style.h" />
+    <ClInclude Include="gui\menu\accessibility.h" />
+    <ClInclude Include="gui\menu\resources.h" />
+    <ClInclude Include="il2cpp\exports.h" />
+    <ClInclude Include="il2cpp\abi_static_asserts.h" />
+    <ClInclude Include="il2cpp\compatibility_profile.h" />
+    <ClInclude Include="il2cpp\Il2CppObjectInstance.h" />
+    <ClInclude Include="il2cpp\il2cpp_offsets.h" />
+    <ClInclude Include="il2cpp\il2utils.h" />
+    <ClInclude Include="il2cpp\libil2cpp\il2cpp-api-types.h" />
+    <ClInclude Include="il2cpp\libil2cpp\il2cpp-blob.h" />
+    <ClInclude Include="il2cpp\libil2cpp\il2cpp-class-internals.h" />
+    <ClInclude Include="il2cpp\libil2cpp\il2cpp-metadata.h" />
+    <ClInclude Include="il2cpp\libil2cpp\il2cpp-object-internals.h" />
+    <ClInclude Include="il2cpp\libil2cpp\il2cpp-runtime-metadata.h" />
+    <ClInclude Include="il2cpp\unity.h" />
+    <ClInclude Include="module\always_on.h" />
+    <ClInclude Include="module\auto_pve_policy.h" />
+    <ClInclude Include="module\common_hooks.h" />
+    <ClInclude Include="module\eft_api.h" />
+    <ClInclude Include="module\eft_camera.h" />
+    <ClInclude Include="module\eft_memory.h" />
+    <ClInclude Include="module\minimap.h" />
+    <ClInclude Include="module\esp_text.h" />
+    <ClInclude Include="module\game_state.h" />
+    <ClInclude Include="module\game_item_db.h" />
+    <ClInclude Include="module\hotkeys.h" />
+    <ClInclude Include="module\locked_doors.h" />
+    <ClInclude Include="module\impl\AmmoHudModule.h" />
+    <ClInclude Include="module\impl\AppearanceModule.h" />
+    <ClInclude Include="module\impl\AntiAfkModule.h" />
+    <ClInclude Include="module\impl\AimbotModule.h" />
+    <ClInclude Include="module\impl\target_registry.h" />
+    <ClInclude Include="module\impl\ChamsModule.h" />
+    <ClInclude Include="module\impl\ConfigModule.h" />
+    <ClInclude Include="module\impl\EspModule.h" />
+    <ClInclude Include="module\impl\GameBackgroundModule.h" />
+    <ClInclude Include="module\impl\HideoutGymModule.h" />
+    <ClInclude Include="module\impl\MapEditorModule.h" />
+    <ClInclude Include="module\impl\MapModule.h" />
+    <ClInclude Include="module\impl\MinimapModule.h" />
+    <ClInclude Include="module\impl\ItemModule.h" />
+    <ClInclude Include="module\impl\InventoryEditorModule.h" />
+    <ClInclude Include="module\impl\PlayerModule.h" />
+    <ClInclude Include="module\impl\PlayerActionsModule.h" />
+    <ClInclude Include="module\impl\QuestModule.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)..\external\nlohmann\json.hpp" />
+    <ClInclude Include="module\item_pricing.h" />
+    <ClInclude Include="module\quest_esp.h" />
+    <ClInclude Include="module\quest_objective_text.h" />
+    <ClInclude Include="module\quest_objectives.h" />
+    <ClInclude Include="module\skeleton_visibility.h" />
+    <ClInclude Include="module\impl\WatermarkModule.h" />
+    <ClInclude Include="module\impl\WeaponModule.h" />
+    <ClInclude Include="module\impl\WorldModule.h" />
+    <ClInclude Include="module\Module.h" />
+    <ClInclude Include="module\ModuleCategory.h" />
+    <ClInclude Include="module\ModuleManager.h" />
+    <ClInclude Include="util\globals.h" />
+    <ClInclude Include="..\shared\module_paths.h" />
+    <ClInclude Include="util\svg_raster_map.h" />
+    <ClInclude Include="util\tile_raster_map.h" />
+    <ClInclude Include="util\i18n.h" />
+    <ClInclude Include="util\scan.h" />
+    <ClInclude Include="util\logger.h" />
+    <ClInclude Include="util\pe_resource.h" />
+    <ClInclude Include="util\utils.h" />
+    <ClInclude Include="util\item_search_index.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

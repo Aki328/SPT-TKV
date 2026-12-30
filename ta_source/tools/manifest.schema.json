@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/tarkovaddons/manifest.schema.json",
+  "title": "TarkovAddons compatibility manifest",
+  "description": "A versioned, statically validated description of module and symbol compatibility data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "profile",
+    "modules",
+    "symbols"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "game_version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "game_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "architecture": {
+          "type": "string",
+          "enum": [
+            "x64",
+            "x86"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "unverified",
+            "staged",
+            "validated",
+            "verified"
+          ]
+        },
+        "il2cpp_runtime": {
+          "type": "string",
+          "enum": [
+            "unity2022",
+            "unity6000"
+          ]
+        },
+        "source_commit": {
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "modules": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/module"
+      }
+    },
+    "symbols": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/symbol"
+      }
+    }
+  },
+  "$defs": {
+    "module": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pe_timestamp": {
+          "type": "string",
+          "pattern": "^0x[0-9A-Fa-f]+$"
+        },
+        "text_sha256": {
+          "type": "string",
+          "pattern": "^[0-9A-Fa-f]{64}$"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "symbol": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "module",
+        "kind",
+        "rva",
+        "patterns",
+        "required"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "module": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "function",
+            "data",
+            "unknown"
+          ]
+        },
+        "decrypt_gate": {
+          "type": "string",
+          "enum": [
+            "code",
+            "plaintext"
+          ]
+        },
+        "resolver": {
+          "type": "string",
+          "enum": [
+            "native",
+            "pattern",
+            "export",
+            "managed"
+          ]
+        },
+        "export_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "managed": {
+          "$ref": "#/$defs/managed_reference"
+        },
+        "resolution_order": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "rva",
+              "pattern",
+              "export",
+              "managed",
+              "native"
+            ]
+          }
+        },
+        "rva": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^(0[xX][0-9A-Fa-f]+|[0-9]+)$"
+            }
+          ]
+        },
+        "patterns": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 3
+          }
+        },
+        "expected_matches": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "fallback": {
+          "type": "string",
+          "enum": [
+            "pattern",
+            "export",
+            "none"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "managed_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assembly",
+        "namespace",
+        "type",
+        "member",
+        "member_kind"
+      ],
+      "properties": {
+        "assembly": {
+          "type": "string",
+          "minLength": 1
+        },
+        "namespace": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "member": {
+          "type": "string",
+          "minLength": 1
+        },
+        "member_kind": {
+          "type": "string",
+          "enum": [
+            "field",
+            "method",
+            "property"
+          ]
+        },
+        "argument_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "declaring_type": {
+          "type": "string"
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source_kind": {
+          "type": "string"
+        },
+        "isil_reference": {
+          "type": "string"
+        },
+        "verified_at": {
+          "type": "string"
+        },
+        "oracle_sha256": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9A-Fa-f]{64}$"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

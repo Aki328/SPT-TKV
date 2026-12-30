@@ -1,0 +1,23 @@
+* text=auto
+
+*.c text
+*.cpp text
+*.h text
+*.hpp text
+*.cs text eol=crlf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sh text eol=lf
+*.json text
+*.cfg text
+*.cmake text
+CMakeLists.txt text
+
+*.png binary
+*.ico binary
+*.jpg binary
+*.ttf binary
+*.hmm binary
+*.dll binary
+*.exe binary

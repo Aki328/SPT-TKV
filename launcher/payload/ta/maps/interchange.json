@@ -1,0 +1,173 @@
+{
+    "id":  "interchange",
+    "aliases":  [
+                    "Interchange",
+                    "interchange"
+                ],
+    "svg":  "interchange.svg",
+    "svg_layer":  "Ground_Level",
+    "projection":  "tarkov",
+    "coordinate_rotation":  180,
+    "bounds_corners":  [
+                           [
+                               598,
+                               -442
+                           ],
+                           [
+                               -433,
+                               426
+                           ]
+                       ],
+    "tile_path":  "https://assets.tarkov.dev/maps/interchange/main/{z}/{x}/{y}.png",
+    "tile_size":  256,
+    "min_zoom":  1,
+    "max_zoom":  6,
+    "transform":  [
+                      0.265,
+                      150.6,
+                      0.265,
+                      134.6
+                  ],
+    "first_floor_layer":  "First_Floor",
+    "overlay_layers":  [
+                           {
+                               "name":  "2nd Floor",
+                               "extents":  [
+                                               {
+                                                   "height_min":  25,
+                                                   "height_max":  34,
+                                                   "areas":  [
+                                                                 {
+                                                                     "min_x":  -222,
+                                                                     "max_x":  120,
+                                                                     "min_z":  -327,
+                                                                     "max_z":  218,
+                                                                     "label":  "Mall"
+                                                                 }
+                                                             ]
+                                               }
+                                           ],
+                               "svg_layer":  "First_Floor"
+                           },
+                           {
+                               "name":  "3rd Floor",
+                               "extents":  [
+                                               {
+                                                   "height_min":  34,
+                                                   "height_max":  1000,
+                                                   "areas":  [
+                                                                 {
+                                                                     "min_x":  -222,
+                                                                     "max_x":  120,
+                                                                     "min_z":  -327,
+                                                                     "max_z":  218,
+                                                                     "label":  "Mall"
+                                                                 }
+                                                             ]
+                                               }
+                                           ],
+                               "svg_layer":  "Second_Floor"
+                           }
+                       ],
+    "static_markers": [
+        {"text": "Main Power Switch", "category": "Switch", "position": {"x": -201.108, "y": 23.1857, "z": -357.8291}},
+        {"text": "Saferoom Urinal Switch", "category": "Switch", "position": {"x": -51.547, "y": 36.86, "z": -125.440712}},
+        {"text": "2nd Floor Alarm Console", "category": "Switch", "position": {"x": -46.555, "y": 37.347, "z": -55.202}},
+        {"text": "1st Floor Alarm Console", "category": "Switch", "position": {"x": -67.1342545, "y": 27.9506, "z": 53.7422676}},
+        {"text": "Inside Saferoom Exfil Switch", "category": "Switch", "position": {"x": -50.6210022, "y": 22.632, "z": 45.617}},
+        {"text": "Object 14 Container Switch", "category": "Switch", "position": {"x": -47.698, "y": 22.891, "z": 42.6198}},
+        {"text": "Power Substation Utility Cabin", "category": "LockedDoor", "position": {"x": -223.115845, "y": 22.55412, "z": -271.3501}},
+        {"text": "ULTRA Medical Storage", "category": "LockedDoor", "position": {"x": 67.55801, "y": 37.60174, "z": 40.891}},
+        {"text": "Kiba Arms Inner Grate", "category": "LockedDoor", "position": {"x": -9.887001, "y": 28.241, "z": -33.76517}},
+        {"text": "Kiba Arms Outer Door", "category": "LockedDoor", "position": {"x": -9.444001, "y": 28.241, "z": -33.709}},
+        {"text": "Object #11SR Saferoom", "category": "LockedDoor", "position": {"x": -51.9328041, "y": 22.35359, "z": 45.8337746}},
+        {"text": "Object #21WS", "category": "LockedDoor", "position": {"x": 140.195663, "y": 25.2079964, "z": 263.315277}},
+        {"text": "NecrusPharm Pharmacy", "category": "LockedDoor", "position": {"x": 68.53804, "y": 22.4947357, "z": -255.424225}},
+        {"text": "Emercom Medical Unit", "category": "LockedDoor", "position": {"x": 24.136982, "y": 28.4790325, "z": -112.8551}},
+        {"text": "Emercom Medical Unit", "category": "LockedDoor", "position": {"x": 34.14116, "y": 28.4790325, "z": -108.287651}},
+        {"text": "Emercom Medical Unit", "category": "LockedDoor", "position": {"x": 6.732233, "y": 28.4790344, "z": -107.304314}},
+        {"text": "OLI Logistics Office", "category": "LockedDoor", "position": {"x": 83.1990051, "y": 28.1199989, "z": 115.673004}},
+        {"text": "OLI Outlet Utility Room", "category": "LockedDoor", "position": {"x": -102.823967, "y": 28.12, "z": 80.48102}},
+        {"text": "OLI Admin Office", "category": "LockedDoor", "position": {"x": 85.18402, "y": 28.1199989, "z": 104.638214}},
+        {"text": "Grumpy's hideout", "category": "LockedDoor", "position": {"x": -199.4, "y": 21, "z": -348.68}}
+    ],
+    "labels": [
+        {"text": "Power Station", "position": {"x": -186.4, "y": 0, "z": -318.7}},
+        {"text": "Go Kart", "position": {"x": 155, "y": 0, "z": -253}},
+        {"text": "Four Camp", "position": {"x": 158, "y": 0, "z": -78.5}},
+        {"text": "Cargo Containers", "position": {"x": 68.2, "y": 0, "z": 312.9}},
+        {"text": "Wall Break", "position": {"x": -260.2, "y": 0, "z": 123.8}},
+        {"text": "Ramps", "position": {"x": -175.5, "y": 0, "z": 145.1}},
+        {"text": "OLI Tower", "position": {"x": 202.3, "y": 0, "z": 219.4}},
+        {"text": "IDEA Tower", "position": {"x": 46.5, "y": 0, "z": -358.5}},
+        {"text": "Scav Camp", "position": {"x": 263.2, "y": 0, "z": -11.1}},
+        {"text": "Highway Construction", "position": {"x": 373.5, "y": 0, "z": -391.2}},
+        {"text": "Garage A", "position": {"x": 33, "y": 0, "z": -222}},
+        {"text": "Garage B", "position": {"x": 47, "y": 0, "z": -112}},
+        {"text": "Garage C", "position": {"x": 0, "y": 0, "z": 47}},
+        {"text": "Garage D", "position": {"x": 28, "y": 0, "z": 138}},
+        {"text": "IDEA", "position": {"x": -34, "y": 26, "z": -235}},
+        {"text": "Goshan", "position": {"x": -115, "y": 26, "z": -45}},
+        {"text": "OLI", "position": {"x": -28, "y": 26, "z": 140}},
+        {"text": "Nortex", "position": {"x": 87, "y": 26, "z": -165}},
+        {"text": "TRend", "position": {"x": 60, "y": 26, "z": -152}},
+        {"text": "Mode7", "position": {"x": 69.5, "y": 26, "z": -134}},
+        {"text": "TTS", "position": {"x": 19, "y": 26, "z": -129}},
+        {"text": "Book Store", "position": {"x": -38, "y": 26, "z": -129}},
+        {"text": "Dino Clothes", "position": {"x": 91, "y": 26, "z": -119}},
+        {"text": "EMERCOM", "position": {"x": 18, "y": 26, "z": -103}},
+        {"text": "Kostin", "position": {"x": -28, "y": 26, "z": -103}},
+        {"text": "Bizarro", "position": {"x": -65, "y": 26, "z": -103}},
+        {"text": "Spiel", "position": {"x": 92, "y": 26, "z": -87}},
+        {"text": "Voyage", "position": {"x": -18, "y": 26, "z": -87}},
+        {"text": "Viking", "position": {"x": 57, "y": 26, "z": -66}},
+        {"text": "Mantis", "position": {"x": 13, "y": 26, "z": -66}},
+        {"text": "German", "position": {"x": -18, "y": 26, "z": -72}},
+        {"text": "The National", "position": {"x": 57, "y": 26, "z": -32}},
+        {"text": "Brutal", "position": {"x": 13, "y": 26, "z": -32}},
+        {"text": "Kiba", "position": {"x": -18, "y": 26, "z": -25}},
+        {"text": "Pretty Lights", "position": {"x": -34, "y": 26, "z": -20}},
+        {"text": "Telespot", "position": {"x": 92, "y": 26, "z": -18}},
+        {"text": "Revis", "position": {"x": 62, "y": 26, "z": -12}},
+        {"text": "ADIK", "position": {"x": 19, "y": 26, "z": -6}},
+        {"text": "Generic", "position": {"x": -28, "y": 26, "z": 0.5}},
+        {"text": "Top Brand", "position": {"x": 92, "y": 26, "z": 15}},
+        {"text": "Sports", "position": {"x": 61, "y": 26, "z": 15}},
+        {"text": "Yushka", "position": {"x": 70, "y": 26, "z": 32}},
+        {"text": "Rasmussen", "position": {"x": 19.5, "y": 26, "z": 26}},
+        {"text": "Avokado", "position": {"x": -37, "y": 26, "z": 26}},
+        {"text": "Boots 4 Life", "position": {"x": 91, "y": 26, "z": 55}},
+        {"text": "Texho", "position": {"x": 61, "y": 26, "z": 50}},
+        {"text": "Dom", "position": {"x": 6, "y": 26, "z": 49}},
+        {"text": "Father & Sons", "position": {"x": 38, "y": 35, "z": -170}},
+        {"text": "Tarkovstar", "position": {"x": 69, "y": 35, "z": -150}},
+        {"text": "Eastland", "position": {"x": 26, "y": 35, "z": -149}},
+        {"text": "Arena", "position": {"x": 71, "y": 35, "z": -130}},
+        {"text": "ТАРЗДРАВ", "position": {"x": 54, "y": 35, "z": -128}},
+        {"text": "МЕБЕЛЬ МК", "position": {"x": 20, "y": 35, "z": -128}},
+        {"text": "Intourist", "position": {"x": 69, "y": 35, "z": -116}},
+        {"text": "Burger Spot", "position": {"x": -27, "y": 35, "z": -103}},
+        {"text": "FCK", "position": {"x": 70, "y": 35, "z": -94}},
+        {"text": "McDaniels", "position": {"x": 70, "y": 35, "z": -87}},
+        {"text": "Tarducks", "position": {"x": 64, "y": 35, "z": -69}},
+        {"text": "Coffee Joy", "position": {"x": 43, "y": 35, "z": -69}},
+        {"text": "Jacob & Jacob", "position": {"x": 15, "y": 35, "z": -74}},
+        {"text": "ПУШКИН", "position": {"x": -34, "y": 35, "z": -79}},
+        {"text": "Sushi Huyushi", "position": {"x": 64, "y": 35, "z": -34}},
+        {"text": "Underway", "position": {"x": -17, "y": 35, "z": -32}},
+        {"text": "Burger House", "position": {"x": 67, "y": 35, "z": -23.5}},
+        {"text": "Philly Cute", "position": {"x": -34, "y": 35, "z": -24}},
+        {"text": "Shiccos", "position": {"x": 67, "y": 35, "z": -16}},
+        {"text": "УЗЕЙ ИСТОРИИ", "position": {"x": 17, "y": 35, "z": 0}},
+        {"text": "Papillon", "position": {"x": 92, "y": 35, "z": 17}},
+        {"text": "ЗАКРЫТО НА РЕМОНТ", "position": {"x": 58, "y": 35, "z": 13}},
+        {"text": "НА-СВЯЗИ", "position": {"x": 70, "y": 35, "z": 27}},
+        {"text": "СКОРО ОТКРЫТИЕ", "position": {"x": 54, "y": 35, "z": 24}},
+        {"text": "Figaro", "position": {"x": 19, "y": 35, "z": 26}},
+        {"text": "АПТЕКА", "position": {"x": 71, "y": 35, "z": 47}},
+        {"text": "SARA", "position": {"x": 53, "y": 35, "z": 47}},
+        {"text": "Urban Clothes", "position": {"x": 26, "y": 35, "z": 46}},
+        {"text": "TECHLIGHT", "position": {"x": 91, "y": 35, "z": 54}},
+        {"text": "Fashion Store", "position": {"x": 39, "y": 35, "z": 67}}
+    ]
+}

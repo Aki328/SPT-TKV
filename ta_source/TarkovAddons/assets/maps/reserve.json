@@ -1,0 +1,484 @@
+{
+  "id": "reserve",
+  "aliases": [
+    "RezervBase",
+    "reserve"
+  ],
+  "svg": "reserve.svg",
+  "svg_layer": "Ground_Level",
+  "projection": "tarkov",
+  "coordinate_rotation": 180,
+  "bounds_corners": [
+    [
+      289,
+      -293
+    ],
+    [
+      -303,
+      244
+    ]
+  ],
+  "svg_bounds_corners": [
+    [
+      289,
+      -274
+    ],
+    [
+      -303,
+      272
+    ]
+  ],
+  "tile_path": "https://assets.tarkov.dev/maps/reserve/main/{z}/{x}/{y}.png",
+  "min_zoom": 2,
+  "max_zoom": 6,
+  "transform": [
+    0.395,
+    122,
+    0.395,
+    137.65
+  ],
+  "overlay_layers": [
+    {
+      "name": "Bunkers",
+      "extents": [
+        {
+          "height_min": -10000,
+          "height_max": -7.27,
+          "areas": [
+            {
+              "min_x": 18,
+              "max_x": 128,
+              "min_z": -208,
+              "max_z": -33,
+              "label": "Storage Bunker"
+            },
+            {
+              "min_x": -176,
+              "max_x": -46,
+              "min_z": -42,
+              "max_z": 127,
+              "label": "Command Bunkers"
+            }
+          ]
+        },
+        {
+          "height_min": -10000,
+          "height_max": -12,
+          "areas": [
+            {
+              "min_x": -124,
+              "max_x": -40,
+              "min_z": 124,
+              "max_z": 189,
+              "label": "D2"
+            }
+          ]
+        },
+        {
+          "height_min": -10000,
+          "height_max": 18,
+          "areas": [
+            {
+              "min_x": -65,
+              "max_x": -21,
+              "min_z": 173,
+              "max_z": 189,
+              "label": "Dome Tunnels"
+            }
+          ]
+        },
+        {
+          "height_min": -11,
+          "height_max": -9,
+          "areas": [
+            {
+              "min_x": -274,
+              "max_x": -246,
+              "min_z": -79,
+              "max_z": -53,
+              "label": "E1 Bunkers"
+            },
+            {
+              "min_x": 126,
+              "max_x": 238,
+              "min_z": -26,
+              "max_z": 45,
+              "label": "Bunkers"
+            }
+          ]
+        }
+      ],
+      "svg_layer": "Bunkers",
+      "tile_path": "https://assets.tarkov.dev/maps/reserve/bunkers/{z}/{x}/{y}.png"
+    },
+    {
+      "name": "2nd Floor",
+      "extents": [
+        {
+          "height_min": 22.1,
+          "height_max": 25.7,
+          "areas": [
+            {
+              "min_x": -17,
+              "max_x": 1,
+              "min_z": 164,
+              "max_z": 199,
+              "label": "Dome"
+            }
+          ]
+        },
+        {
+          "height_min": -3.5,
+          "height_max": -0.64,
+          "areas": [
+            {
+              "min_x": -177,
+              "max_x": -77,
+              "min_z": 26,
+              "max_z": 106,
+              "label": "Pawns"
+            },
+            {
+              "min_x": 51,
+              "max_x": 62,
+              "min_z": 96,
+              "max_z": 108,
+              "label": "Checkpoint Fence Tower"
+            }
+          ]
+        },
+        {
+          "height_min": -3.5,
+          "height_max": -1.3,
+          "areas": [
+            {
+              "min_x": -177,
+              "max_x": -104,
+              "min_z": -37,
+              "max_z": 5,
+              "label": "Black Bishop"
+            }
+          ]
+        },
+        {
+          "height_min": -3.9,
+          "height_max": -0.6,
+          "areas": [
+            {
+              "min_x": -85,
+              "max_x": -47,
+              "min_z": -47,
+              "max_z": -18,
+              "label": "White Bishop"
+            }
+          ]
+        },
+        {
+          "height_min": -4.3,
+          "height_max": -2.2,
+          "areas": [
+            {
+              "min_x": -78,
+              "max_x": -19.91,
+              "min_z": -13,
+              "max_z": 39,
+              "label": "White King"
+            }
+          ]
+        },
+        {
+          "height_min": -4.0,
+          "height_max": -2.1,
+          "areas": [
+            {
+              "min_x": 66,
+              "max_x": 99,
+              "min_z": -50,
+              "max_z": -11,
+              "label": "White Knight"
+            },
+            {
+              "min_x": -2,
+              "max_x": 31,
+              "min_z": -33,
+              "max_z": 14,
+              "label": "Black Knight"
+            }
+          ]
+        },
+        {
+          "height_min": -1.9,
+          "height_max": 11.3,
+          "areas": [
+            {
+              "min_x": 137,
+              "max_x": 191,
+              "min_z": -175,
+              "max_z": -120,
+              "label": "Train Depot"
+            }
+          ]
+        },
+        {
+          "height_min": 1,
+          "height_max": 8,
+          "areas": [
+            {
+              "min_x": -119,
+              "max_x": -109,
+              "min_z": -156,
+              "max_z": -147,
+              "label": "Towers"
+            },
+            {
+              "min_x": -7,
+              "max_x": 3,
+              "min_z": -210,
+              "max_z": -200,
+              "label": "Towers"
+            },
+            {
+              "min_x": 185,
+              "max_x": 195,
+              "min_z": -260,
+              "max_z": -250,
+              "label": "Towers"
+            },
+            {
+              "min_x": 266,
+              "max_x": 276,
+              "min_z": 17,
+              "max_z": 27,
+              "label": "Towers"
+            },
+            {
+              "min_x": -299,
+              "max_x": -290,
+              "min_z": -92,
+              "max_z": -83,
+              "label": "Towers"
+            }
+          ]
+        },
+        {
+          "height_min": -4.1,
+          "height_max": -1.2,
+          "areas": [
+            {
+              "min_x": -146,
+              "max_x": -128,
+              "min_z": -139,
+              "max_z": -120,
+              "label": "Scav Lands"
+            }
+          ]
+        },
+        {
+          "height_min": -4.1,
+          "height_max": -1.2,
+          "areas": [
+            {
+              "min_x": 111,
+              "max_x": 125,
+              "min_z": -91,
+              "max_z": -81,
+              "label": "Storage Tower"
+            }
+          ]
+        }
+      ],
+      "tile_path": "https://assets.tarkov.dev/maps/reserve/2nd/{z}/{x}/{y}.png"
+    },
+    {
+      "name": "3rd Floor",
+      "extents": [
+        {
+          "height_min": 25.7,
+          "height_max": 29.3,
+          "areas": [
+            {
+              "min_x": -17,
+              "max_x": 1,
+              "min_z": 164,
+              "max_z": 199,
+              "label": "Dome"
+            }
+          ]
+        },
+        {
+          "height_min": -0.64,
+          "height_max": 2.23,
+          "areas": [
+            {
+              "min_x": -177,
+              "max_x": -77,
+              "min_z": 26,
+              "max_z": 106,
+              "label": "Pawns"
+            }
+          ]
+        },
+        {
+          "height_min": -1.3,
+          "height_max": 2.23,
+          "areas": [
+            {
+              "min_x": -177,
+              "max_x": -104,
+              "min_z": -37,
+              "max_z": 5,
+              "label": "Black Bishop"
+            }
+          ]
+        },
+        {
+          "height_min": -0.6,
+          "height_max": 10,
+          "areas": [
+            {
+              "min_x": -85,
+              "max_x": -47,
+              "min_z": -47,
+              "max_z": -18,
+              "label": "White Bishop"
+            }
+          ]
+        },
+        {
+          "height_min": -2.2,
+          "height_max": 2.14,
+          "areas": [
+            {
+              "min_x": -78,
+              "max_x": -19.91,
+              "min_z": -13,
+              "max_z": 39,
+              "label": "White King"
+            }
+          ]
+        },
+        {
+          "height_min": -2.1,
+          "height_max": 1.6,
+          "areas": [
+            {
+              "min_x": 66,
+              "max_x": 99,
+              "min_z": -50,
+              "max_z": -11,
+              "label": "White Knight"
+            },
+            {
+              "min_x": -2,
+              "max_x": 31,
+              "min_z": -33,
+              "max_z": 14,
+              "label": "Black Knight"
+            }
+          ]
+        },
+        {
+          "height_min": -1.2,
+          "height_max": 4.5,
+          "areas": [
+            {
+              "min_x": 111,
+              "max_x": 125,
+              "min_z": -91,
+              "max_z": -81,
+              "label": "Storage Tower"
+            }
+          ]
+        }
+      ],
+      "tile_path": "https://assets.tarkov.dev/maps/reserve/3rd/{z}/{x}/{y}.png"
+    },
+    {
+      "name": "5th Floor",
+      "extents": [
+        {
+          "height_min": 5,
+          "height_max": 9.5,
+          "areas": [
+            {
+              "min_x": -177,
+              "max_x": -77,
+              "min_z": 26,
+              "max_z": 106,
+              "label": "Pawns"
+            }
+          ]
+        }
+      ],
+      "tile_path": "https://assets.tarkov.dev/maps/reserve/5th/{z}/{x}/{y}.png"
+    }
+  ],
+    "static_markers": [
+        {"text": "Exit to Woods", "category": "Secret", "position": {"x": 36.53, "y": -5.97000027, "z": -221.56}},
+        {"text": "Bunker Hermetic Door Power", "category": "Switch", "position": {"x": -60.7597275, "y": -5.55217171, "z": 78.22821}},
+        {"text": "D-2 Power Switch", "category": "Switch", "position": {"x": -117.184174, "y": -12.954, "z": 22.6676826}},
+        {"text": "D-2 Open Switch", "category": "Switch", "position": {"x": -117.449867, "y": -16.9842987, "z": 168.546936}},
+        {"text": "RB-AO", "category": "LockedDoor", "position": {"x": 194.756973, "y": -5.801999, "z": -203.553268}},
+        {"text": "RB-VO Marked Room", "category": "LockedDoor", "position": {"x": 189.6508, "y": -5.8030014, "z": -224.790009}},
+        {"text": "RB-KPRL", "category": "LockedDoor", "position": {"x": -40.4498749, "y": 19.66215, "z": 173.891434}},
+        {"text": "RB-KPRL", "category": "LockedDoor", "position": {"x": -44.2896843, "y": 19.6481476, "z": 171.655853}},
+        {"text": "RB-ST", "category": "LockedDoor", "position": {"x": 100.7764, "y": -6.714003, "z": 43.67282}},
+        {"text": "RB-SMP", "category": "LockedDoor", "position": {"x": -78.7131653, "y": -3.78035355, "z": -29.4600983}},
+        {"text": "RB-KSM", "category": "LockedDoor", "position": {"x": -60.01116, "y": -3.78035355, "z": -34.5081}},
+        {"text": "RB-PSP1", "category": "LockedDoor", "position": {"x": 71.1095, "y": -11.128006, "z": -146.997528}},
+        {"text": "RB-PSP2", "category": "LockedDoor", "position": {"x": 83.5344238, "y": -11.1000061, "z": -100.622009}},
+        {"text": "RB-PSV2", "category": "LockedDoor", "position": {"x": 42.9962158, "y": -11.1259995, "z": -114.069916}},
+        {"text": "RB-PSV1", "category": "LockedDoor", "position": {"x": 50.81842, "y": -11.1000061, "z": -91.86203}},
+        {"text": "RB-PSP1", "category": "LockedDoor", "position": {"x": 80.91522, "y": -11.128006, "z": -124.236908}},
+        {"text": "RB-PSV2", "category": "LockedDoor", "position": {"x": 38.3938, "y": -11.128006, "z": -138.232147}},
+        {"text": "RB-AK", "category": "LockedDoor", "position": {"x": -134.622513, "y": -2.13919544, "z": -12.8279257}},
+        {"text": "RB-AM", "category": "LockedDoor", "position": {"x": -133.289352, "y": -5.13899755, "z": -16.0929947}},
+        {"text": "RB-TB", "category": "LockedDoor", "position": {"x": -162.7683, "y": -8.171001, "z": 65.7317047}},
+        {"text": "RB-ORB2", "category": "LockedDoor", "position": {"x": -123.018578, "y": -2.36699772, "z": 98.53613}},
+        {"text": "RB-OB", "category": "LockedDoor", "position": {"x": -167.807968, "y": 0.525999069, "z": 34.4820557}},
+        {"text": "RB-ORB3", "category": "LockedDoor", "position": {"x": -170.236115, "y": -2.36400938, "z": 33.9814758}},
+        {"text": "RB-ORB1", "category": "LockedDoor", "position": {"x": -122.855316, "y": 3.43500519, "z": 97.5226746}},
+        {"text": "RB-BK Marked Room", "category": "LockedDoor", "position": {"x": -157.878387, "y": -8.188297, "z": 72.86379}},
+        {"text": "RB-RH", "category": "LockedDoor", "position": {"x": -51.4290428, "y": 0.3399992, "z": 19.6974564}},
+        {"text": "RB-OP", "category": "LockedDoor", "position": {"x": -68.47772, "y": -9.729001, "z": 22.4145622}},
+        {"text": "RB-GN", "category": "LockedDoor", "position": {"x": -62.8870544, "y": -9.723853, "z": 31.4578876}},
+        {"text": "RB-KORL", "category": "LockedDoor", "position": {"x": -2.507956, "y": 23.420002, "z": 174.912}},
+        {"text": "RB-RS", "category": "LockedDoor", "position": {"x": -0.7069602, "y": 23.42, "z": 182.247}},
+        {"text": "RB-RLSA", "category": "LockedDoor", "position": {"x": -10.9659786, "y": 23.420002, "z": 180.645}},
+        {"text": "RB-MP13", "category": "LockedDoor", "position": {"x": 87.58351, "y": -5.82550049, "z": -37.0245056}},
+        {"text": "RB-MP21", "category": "LockedDoor", "position": {"x": 10.9685087, "y": -2.99313354, "z": -7.38929558}},
+        {"text": "RB-MP11", "category": "LockedDoor", "position": {"x": 8.245274, "y": -5.851448, "z": -17.522274}},
+        {"text": "RB-MP12", "category": "LockedDoor", "position": {"x": 8.266094, "y": -3.00213623, "z": -17.478508}},
+        {"text": "RB-MP22", "category": "LockedDoor", "position": {"x": 87.5893555, "y": -2.98300171, "z": -37.00447}},
+        {"text": "RB-PKPM Marked Room", "category": "LockedDoor", "position": {"x": -120.251823, "y": -13.483, "z": 27.7044983}}
+    ],
+    "labels": [
+        {"text": "K Buildings", "position": {"x": 31, "y": 0, "z": -104}},
+        {"text": "White Queen", "position": {"x": -25, "y": 0, "z": 180}},
+        {"text": "White Pawn", "position": {"x": -104, "y": 0, "z": 93}},
+        {"text": "Black Bishop", "position": {"x": -140, "y": 0, "z": -14.5}},
+        {"text": "White Bishop", "position": {"x": -67, "y": 0, "z": -30}},
+        {"text": "White King", "position": {"x": -49.5, "y": 0, "z": 15.5}},
+        {"text": "Black Knight", "position": {"x": 14.5, "y": 0, "z": -10.8}},
+        {"text": "White Knight", "position": {"x": 82.2, "y": 0, "z": -30.2}},
+        {"text": "White Rook", "position": {"x": 149, "y": 0, "z": -124}},
+        {"text": "Train Station", "position": {"x": 161, "y": 0, "z": -149}},
+        {"text": "Black Pawn", "position": {"x": -165, "y": 0, "z": 57}},
+        {"text": "Barracks", "position": {"x": 165, "y": 0, "z": -215}},
+        {"text": "E1 Bunkers", "position": {"x": -220, "y": 0, "z": -13}},
+        {"text": "E2 Bunkers", "position": {"x": 173, "y": 0, "z": -3}},
+        {"text": "д - Warehouse Bunkers", "position": {"x": 82, "y": 0, "z": -170}},
+        {"text": "Garage", "position": {"x": 98.5, "y": 0, "z": 29.5}},
+        {"text": "Mechanic", "position": {"x": 55.5, "y": 0, "z": 60.6}},
+        {"text": "Gas Station", "position": {"x": 29.7, "y": 0, "z": 29.5}},
+        {"text": "Shipping Yard", "position": {"x": -31, "y": 0, "z": -150}},
+        {"text": "K1", "position": {"x": 8, "y": 0, "z": -76}},
+        {"text": "K2", "position": {"x": 65.5, "y": 0, "z": -92}},
+        {"text": "K3", "position": {"x": 2, "y": 0, "z": -96.5}},
+        {"text": "K4", "position": {"x": 60, "y": 0, "z": -112}},
+        {"text": "K5", "position": {"x": -4, "y": 0, "z": -118}},
+        {"text": "K6", "position": {"x": 54, "y": 0, "z": -133}},
+        {"text": "Dome", "position": {"x": -8.5, "y": 0, "z": 175}},
+        {"text": "Tarmac", "position": {"x": -120, "y": 0, "z": 37}}
+    ]
+}

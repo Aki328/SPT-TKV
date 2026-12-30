@@ -1,0 +1,103 @@
+#include <windows.h>
+
+// NO MENU BACKGROUND IMAGE. The menu has drawn opaque charcoal panels since
+// 2026-10-26 (bb234565b), which deleted the only code that read RCDATA 101, so
+// the 1.9 MB PNG had no consumer left and is gone. The .rc keeps its name
+// because the fonts, the map pack and all 19 locales ride in it.
+
+// Menu typefaces: Inter (UI) and JetBrains Mono (everything numeric).
+//
+// BOTH ARE SIL OFL 1.1, which is the whole reason they are here. The face
+// this menu used before was read from C:\Windows\Fonts, which is legal for a
+// tool loading a system font and NOT legal for shipping one inside a DLL --
+// Segoe UI is a Microsoft system font and redistributing it in a mod is not
+// something this project should do. The licences ship beside the faces in
+// assets/fonts/.
+//
+// Embedded as raw RCDATA rather than as a compressed C array: the compression
+// route needs ImGui's misc/fonts/binary_to_compressed_c, which this vendored
+// ImGui tree does not carry, and it would land ~2.4 MB of generated source in
+// the one TU that includes it. The RCDATA route is what this project already
+// does for all 19 locales and the map pack (see pe_resource.h), it
+// survives a manual map that hides the Win32 resource API, and it costs
+// 1.1 MB of .rsrc instead of ~400 KB of stb-compressed data -- a trade taken
+// deliberately for one build step and no vendored toolchain.
+//
+// Coverage was MEASURED, not assumed (tools/check_font_coverage.py reads the
+// cmaps): Inter covers Latin, Latin-1/Ext-A/Ext-B, Greek, Cyrillic and
+// Vietnamese, but has essentially NO Thai (1.1%) and no CJK -- so the loader
+// still merges the Windows CJK faces and now a Thai one as well. Without the
+// Thai merge the tu locale would render boxes, which is a regression, not a
+// font choice.
+1400 RCDATA "assets\\fonts\\Inter-Regular.ttf"
+1401 RCDATA "assets\\fonts\\Inter-SemiBold.ttf"
+1402 RCDATA "assets\\fonts\\JetBrainsMono-Regular.ttf"
+1403 RCDATA "assets\\brand_icon.png"
+
+// Minimap asset pack. These are extracted to the mod's app-data cache at
+// runtime, so a side-by-side maps folder is not required for deployment.
+1200 RCDATA "assets\\maps\\bigmap.json"
+1201 RCDATA "assets\\maps\\bigmap.svg"
+1202 RCDATA "assets\\maps\\factory.json"
+1203 RCDATA "assets\\maps\\factory.svg"
+1204 RCDATA "assets\\maps\\ground-zero.json"
+1205 RCDATA "assets\\maps\\ground-zero.svg"
+1206 RCDATA "assets\\maps\\interchange.json"
+1207 RCDATA "assets\\maps\\interchange.svg"
+1208 RCDATA "assets\\maps\\laboratory.json"
+1209 RCDATA "assets\\maps\\labyrinth.json"
+1210 RCDATA "assets\\maps\\lighthouse.json"
+1211 RCDATA "assets\\maps\\lighthouse.svg"
+1212 RCDATA "assets\\maps\\reserve.json"
+1213 RCDATA "assets\\maps\\reserve.svg"
+1214 RCDATA "assets\\maps\\shoreline.json"
+1215 RCDATA "assets\\maps\\shoreline.svg"
+1216 RCDATA "assets\\maps\\streets-of-tarkov.json"
+1217 RCDATA "assets\\maps\\streets-of-tarkov.svg"
+1218 RCDATA "assets\\maps\\terminal.json"
+1219 RCDATA "assets\\maps\\terminal.svg"
+1220 RCDATA "assets\\maps\\woods.json"
+1221 RCDATA "assets\\maps\\woods.svg"
+
+// LABORATORY AND LABYRINTH SVG, added 2026-10-15. Both files were already in
+// the repository -- laboratory.svg at 122,485 bytes and labyrinth.svg at 12,843,
+// both landed in c357c3dc4 ("Labs+Labyrinth SVGs") -- and neither was ever added
+// here, so neither was ever packed into the DLL, so neither was ever unpacked to
+// ta\maps\. laboratory.json has carried `"svg": "laboratory.svg"` the whole time,
+// so the runtime looked for an asset that could not exist on disk. Labs fell back
+// to a marker-only radar and the code comment at minimap.h:925 called that "by
+// design, not a missing-asset error". It was a missing asset.
+//
+// WHY 1222/1223 AND NOT RENUMBERING. The obvious tidy fix is to interleave them
+// next to their json (1208/1209 style) so each pair reads together, which needs
+// every id from 1209 up to shift. These ids are load-bearing in three places --
+// this file, embedded_map_assets() in minimap.h, and the unpack loop that matches
+// the two -- and they are also asserted by tools/tests/test_map_asset_integrity.py.
+// Renumbering is a change with no benefit and a real chance of a silent mismatch,
+// so the two new entries go at the end with a note. Pairing is cosmetic; the
+// cross-check is what actually keeps this honest, and that is enforced by a test
+// added in the same commit rather than by a comment here.
+1222 RCDATA "assets\\maps\\laboratory.svg"
+1223 RCDATA "assets\\maps\\labyrinth.svg"
+
+// Menu language pack.  The files remain in the source tree for editing, but
+// are embedded in the release DLL so deployment does not require lang/.
+1300 RCDATA "lang\\en.json"
+1301 RCDATA "lang\\ru.json"
+1302 RCDATA "lang\\ge.json"
+1303 RCDATA "lang\\fr.json"
+1304 RCDATA "lang\\es.json"
+1305 RCDATA "lang\\it.json"
+1306 RCDATA "lang\\pl.json"
+1307 RCDATA "lang\\cs.json"
+1308 RCDATA "lang\\po.json"
+1309 RCDATA "lang\\br.json"
+1310 RCDATA "lang\\tu.json"
+1311 RCDATA "lang\\ch.json"
+1312 RCDATA "lang\\tw.json"
+1313 RCDATA "lang\\jp.json"
+1314 RCDATA "lang\\kr.json"
+1315 RCDATA "lang\\sr.json"
+1316 RCDATA "lang\\ro.json"
+1317 RCDATA "lang\\hu.json"
+1318 RCDATA "lang\\sk.json"

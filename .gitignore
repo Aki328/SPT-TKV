@@ -1,0 +1,55 @@
+# C/C++ / CMake build outputs
+build/
+out/
+bin/
+obj/
+x64/
+[Dd]ebug/
+[Rr]elease/
+*.obj
+*.ilk
+*.pdb
+*.map
+*.exp
+*.lib
+*.suo
+*.user
+*.VC.db
+
+# IDE / user state
+.vs/
+.idea/
+.vscode/
+*.DotSettings.user
+
+# .NET build outputs
+[Tt]arget/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# OS / archives / temp
+Thumbs.db
+.DS_Store
+*.tmp
+*.zip
+*.rar
+*.7z
+
+# Logs & local dumps
+*.log
+ta_diag_log.txt
+ta_diag_log*.txt
+*_log.txt
+*.dmp
+hwid.bin
+GameAssembly_decrypted.dll
+
+# Runtime binary payload (keep text configs/maps under launcher/payload/ta)
+launcher/payload/*.dll
+launcher/payload/*.srdi.bin
+launcher/payload/*.log
+launcher/payload/*.md
+!launcher/payload/README.md

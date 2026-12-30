@@ -1,0 +1,771 @@
+{
+  "schema_version": 1,
+  "profile": {
+    "id": "eft-1.4.0.1.49629",
+    "game_version": "1.4.0.1.49629",
+    "architecture": "x64",
+    "status": "staged",
+    "il2cpp_runtime": "unity6000",
+    "provenance": {
+      "source_kind": "previous-profile+binary-diff+pattern-scan",
+      "isil_reference": "unavailable",
+      "verified_at": "2026-12-29",
+      "oracle_sha256": {
+        "GameAssembly.dll": "1283e03437fd69a5e447c6c194b98403be0042391ff1dc965b3ab90446f81119",
+        "UnityPlayer.dll": "9b7c3f28b5578bef5814b7d4c13387ecd334950cdc819729b85474b127414dd6"
+      },
+      "notes": "Derived for the 2026-12-29 EFT update (EscapeFromTarkov.exe 1.4.0.49629; ProductVersion 1.4.0.1-49629). GameAssembly identity comes from the decrypted dump written by be_stage at 16:38:45. UnityPlayer is unchanged from 1.4.0.0.49581. The required il2cpp exports resolve by name; required tokenless bodies are the 1.4.0.0.49581 RVAs displaced by +0x1F0 and were checked instruction-by-instruction at their new addresses. run_validation_movenext was resolved by its unique manifest pattern at 0xB55080. The four optional game-code-signature-scan bodies could not be re-located without a new game PDB and are left unresolved so their guards fail closed. No game PDB was available for this build."
+    },
+    "notes": "Candidate for EFT 1.4.0.1.49629 (EscapeFromTarkov.exe 1.4.0.49629). GameAssembly identity measured from the 16:38:45 decrypted dump. Required tokenless bodies were located by binary comparison against 1.4.0.0.49581 and moved +0x1F0; run_validation_movenext moved to 0xB55080 by unique pattern scan. The optional game-code-signature-scan bodies could not be re-located and are left unresolved, so their guards fail closed. No new game PDB was available; staged pending runtime verification."
+  },
+  "modules": {
+    "GameAssembly.dll": {
+      "size": 135798784,
+      "pe_timestamp": "0x6B328454",
+      "text_sha256": "d8f1b94e1a30db322a61178e955dcd2f328e3066592f3579321d9dfafbc89b74",
+      "notes": "Measured from GameAssembly_decrypted.dll saved by be_stage for the 1.4.0.1.49629 update. Loader enforces size+timestamp; text_sha256 is offline-only."
+    },
+    "UnityPlayer.dll": {
+      "size": 35926016,
+      "pe_timestamp": "0x6B1FC1F1",
+      "text_sha256": "99d5bbd84957a8f8f8ffe0e9f19971cdb46f881c7f1d6060b389b880bed43b03"
+    }
+  },
+  "symbols": [
+    {
+      "name": "il2cpp_array_new",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "unityplayer-resolver+pe-export",
+      "export_name": "kJcD4kV7JaicUBsO8xIoitC67YuC8MtmJW7yNpfwcVSZlaMpEeenb8G3ggGf0t97",
+      "notes": "UnityPlayer resolver anchor API ID 21 -> export alias; present in the decrypted GameAssembly export table at RVA 0x669ed0. No PDB exists this build, so there is no PDB-name cross-check. Entry is a leading E9 tail-jmp thunk to 0x660e50 (the il2cpp_array_new body)."
+    },
+    {
+      "name": "il2cpp_class_from_name",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "unityplayer-resolver+pe-export",
+      "export_name": "OJ0KmCdPuoMwihjobvkXLn2PE6ZeGdkx2LhhWivPjXFGgfW6LUErkJkIRlfqN8jr",
+      "notes": "UnityPlayer resolver anchor API ID 35 -> export alias at RVA 0x669fc0. 4-arg wrapper: verifies the caller token (call 0x66dcc0) then forwards (image, namespaze, name) to the name->class lookup (image->nameToClassHashTable at Il2CppImage offset 0x30). Same class-section left-rotation as 48914 (header 36 -> game anchor 35)."
+    },
+    {
+      "name": "il2cpp_class_get_fields",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "unityplayer-resolver+pe-export",
+      "export_name": "Z7neBFjAfZ9BEYtqwZXedEW9WfAQG7ANvnXb7Ms9iAE3HlcMJG2IT6PFkorwfC3h",
+      "notes": "UnityPlayer resolver anchor API ID 39 -> export alias at RVA 0x66a090. Token-verify wrapper that primes klass->fields (Il2CppClass offset 0x80) and tail-jmps to the field-table body (0x66c1f0); iterates field_count (0x124) FieldInfo entries."
+    },
+    {
+      "name": "il2cpp_class_get_interfaces",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "unityplayer-resolver+pe-export",
+      "export_name": "UqgNypGsmZX609zFWI5ONOtMu8Tza3YMSBbT523HkaeGggPDqo53PV6p7DszGgrt",
+      "notes": "UnityPlayer resolver anchor API ID 41 -> export alias at RVA 0x66a1a0. Complete body (no token wrapper): lazy interface-table access iterating klass->implementedInterfaces (Il2CppClass offset 0x90) over interfaces_count (0x12C)."
+    },
+    {
+      "name": "il2cpp_class_get_methods",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "unityplayer-resolver+pe-export",
+      "export_name": "LZ9efc1ktqSC4w1XXZUafMrp9mcTCqBT7VXlExK1HTEAxQDwHISEz0PfHUf2aiRd",
+      "notes": "UnityPlayer resolver anchor API ID 45 -> export alias at RVA 0x66a2a0. Token-verify wrapper that primes klass->methods (Il2CppClass offset 0x88) and iterates method_count (0x120) MethodInfo* entries."
+    },
+    {
+      "name": "il2cpp_class_get_nested_types",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "unityplayer-resolver+pe-export",
+      "export_name": "uwfrastUGY5Na3BLdYgae24zHs0Su64PGxFlfULqmib5acFrXQsqw3cGCPTSCKzK",
+      "notes": "UnityPlayer resolver anchor API ID 40 -> export alias at RVA 0x66a140. Token-verify wrapper that iterates klass->nestedTypes (Il2CppClass offset 0xC8) over nested_type_count (0x128)."
+    },
+    {
+      "name": "il2cpp_class_get_field_from_name",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "unityplayer-resolver+pe-export",
+      "export_name": "RLqLVZYqUiYumPYa8hcMqB21qpFOA9A8uhKViYXV3XGFaDBP3z4YRfiyTyvGtk0U",
+      "notes": "UnityPlayer resolver anchor API ID 44 -> export alias at RVA 0x66a260. Token-verify wrapper that forwards (klass, name) to the field-by-name lookup over klass->fields (Il2CppClass offset 0x80) / field_count (0x124)."
+    },
+    {
+      "name": "il2cpp_class_get_method_from_name",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "unityplayer-resolver+pe-export",
+      "export_name": "R9FjJPtzp3Cvi11sTPl4H7uggRNTsR0zcAKyluX1osoFyu7P2Wju7WF2Oyc2cJhH",
+      "notes": "UnityPlayer resolver anchor API ID 46 -> export alias at RVA 0x66a360. 4-arg wrapper (mov ebx,r8d = argsCount) that verifies the caller token then forwards (klass, name, argsCount) to the method-table lookup over klass->methods (Il2CppClass offset 0x88) / method_count (0x120). Same class-section left-rotation as 48914 (header 47 -> game anchor 46)."
+    },
+    {
+      "name": "il2cpp_domain_assembly_open",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "unityplayer-resolver+pe-export",
+      "export_name": "lflWhawt0iARB2tUuvIMyjlBxPVOuwpcAmgC3s7va8QssGTUrRPZ4Cie4UyBoS9D",
+      "notes": "UnityPlayer resolver anchor API ID 75 -> export alias at RVA 0x66a8d0. Two-instruction thunk (mov rcx,rdx; jmp Assembly::Load) -- the game rotates the three domain APIs (assembly_open, get_assemblies, domain_get) as on 48914. resolve_image resolves images by name through this entry."
+    },
+    {
+      "name": "il2cpp_domain_get_assemblies",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "unityplayer-resolver+pe-export",
+      "export_name": "UyqoV01cynLAC3i15bwNRAi8dbIi3Fgs8mz4pF9AZNBR0RMaLGGnvvWDqskTrSi2",
+      "notes": "UnityPlayer resolver anchor API ID 76 -> export alias at RVA 0x66a8e0. Complete body: simple size/return body (vector size -> *size, begin -> return), one slot before the guarded domain entry."
+    },
+    {
+      "name": "il2cpp_field_get_value_object",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "unityplayer-resolver+pe-export",
+      "export_name": "dUFX5XtQKIzPAWFX3Q1e9C98m3XOLN7eme8oHh9UYc11scmQdRt9xJ4LVHLbaOf6",
+      "notes": "UnityPlayer resolver anchor API ID 93 -> export alias at RVA 0x66ad90. Leading E9 tail-jmp thunk to 0x645050 (the il2cpp_field_get_value_object body). Public signature (FieldInfo*, Il2CppObject*)."
+    },
+    {
+      "name": "il2cpp_field_static_get_value",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "unityplayer-resolver+pe-export",
+      "export_name": "ToDfFikacbnlj3bAPdmKu9fhDxkX7JR8n3vFx2Ux1f6f74xhl7HwQOC2jwLh7xdC",
+      "notes": "UnityPlayer resolver anchor API ID 96 -> export alias at RVA 0x66ae00. Leading E9 tail-jmp thunk to 0x6455f0 (the il2cpp_field_static_get_value body)."
+    },
+    {
+      "name": "il2cpp_field_static_set_value",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "unityplayer-resolver+pe-export",
+      "export_name": "qp7pHFdXsYSpdajJ9dLacusJADwaqMAEcDVR7hKQ3Ud15nYimci4VcA86yZeicHQ",
+      "notes": "UnityPlayer resolver anchor API ID 97 -> export alias at RVA 0x66ae10. Complete body: movsxd r9,[rdx+0x18] reads the field's THREAD_STATIC_FIELD_OFFSET (offset +0x18) and allocates thread-static storage; the GET/SET bodies are distinct (GET tests the type attribute at [FieldInfo->type+8])."
+    },
+    {
+      "name": "il2cpp_object_new",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "unityplayer-resolver+pe-export",
+      "export_name": "g9YDsQrcx8kBwqP9hLJCbBETwTwod0nzUKWFZ9d0oAKs31jUJxby6XeQEfhJtd8H",
+      "notes": "UnityPlayer resolver anchor API ID 167 -> export alias at RVA 0x66b880. Leading E9 tail-jmp thunk to 0x661a90 (the il2cpp_object_new body)."
+    },
+    {
+      "name": "il2cpp_runtime_class_init",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "unityplayer-resolver+pe-export",
+      "export_name": "s2CxJ8evtAQj6pig3H9rYgjqwZmAizbOxS8SPtnGCcl8LSJOj0aK7aMpTmbUVNm4",
+      "notes": "UnityPlayer resolver anchor API ID 179 -> export alias at RVA 0x66b960. Leading E9 tail-jmp thunk to 0x5e41e0 (the il2cpp_runtime_class_init body)."
+    },
+    {
+      "name": "il2cpp_string_new",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "unityplayer-resolver+pe-export",
+      "export_name": "DXW1SWSkzRaR4sjc8922rElAJ0wNsHNSZEYnodQSrAki7QllvYwu7YJeLwr2Af22",
+      "notes": "UnityPlayer resolver anchor API ID 186 (the string section is shifted one position up relative to the stock header -- game anchor N = stock header N-1 -- so il2cpp_string_new is at anchor 186, not the stock 185) -> export alias at RVA 0x66b9b0. Arity adapter: strlen (mov rdx,-1; inc rdx; cmp byte [rcx+rdx],0; jne loop) into rdx, then tail-jmp 0x65ad60 to the 2-arg il2cpp_string_new_len body. The anchor-185 alias (0x66b9a0, lea rax,[rcx+0x14]; ret) is il2cpp_string_chars; the 48914 profile's off-by-one mapping carried that shift and labelled the chars body as string_new, which is exactly the bug fixed here. Full corrected string section: anchor 184 = il2cpp_string_length (mov eax,[rcx+0x10]; ret at 0x3b650), 185 = il2cpp_string_chars (0x66b9a0), 186 = il2cpp_string_new (this strlen adapter), 187 = il2cpp_string_new_len (jmp 0x65ad60)."
+    },
+    {
+      "name": "il2cpp_type_get_object",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "unityplayer-resolver+pe-export",
+      "export_name": "sEGH4oKhTlinTsjO2qbT6xSZTyvjn7MepnjC5K47ehfktXl1HXbSYf09WRYG2B3V",
+      "notes": "UnityPlayer resolver anchor API ID 205 (the type/thread/string section is shifted one position up relative to the stock header -- game anchor N = stock header N-1 -- so il2cpp_type_get_object is at anchor 205, not the stock 204) -> export alias at RVA 0x66bb80. Leading E9 tail-jmp thunk to 0x6497d0, the il2cpp_type_get_object body: saves rcx, nulls [rsp+0x38], looks up the type->reflection-object cache (call 0x64d420), and on a miss allocates a System.Type reflection object -- the 'stores rcx, nulls [rsp+0x38], then calls' shape from REFRESH_RUNBOOK S4.2. The anchor-204 alias (0x66bb70, mov [rip+...],rcx; ret) is il2cpp_override_stack_backtrace (stores the override callback to a global); the 48914 profile's off-by-one mapping mislabelled it type_get_object by reading 'stores rcx' as that global store."
+    },
+    {
+      "name": "il2cpp_gchandle_new",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "unityplayer-resolver+pe-export",
+      "export_name": "VDS43rfvrYbJGvErYQ9ZURsY8GsDA5s6SR0oqKRN0f4AxwU9sdCpeVrnk46x9L5v",
+      "notes": "GameAssembly's gc/gchandle section is shifted one position relative to the UnityPlayer resolver anchors (game anchor N -> stock header N+1, the same class of off-by-one as the string/type sections). il2cpp_gchandle_new is at RVA 0x66b100, NOT the resolver's anchor-122 alias 0x66b120. Body: mov rax,rcx; movzx ecx,dl; add ecx,2 (pinned -> HANDLE_NORMAL/HANDLE_PINNED); mov rdx,rax; jmp 0x63cbf0 (alloc_handle). The anchor-122 alias (0x66b120) is actually il2cpp_gchandle_new_weakref. Resolved for il2cpp::gchandle_owner so the mod owns its long-lived object lifetimes."
+    },
+    {
+      "name": "il2cpp_gchandle_new_weakref",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "unityplayer-resolver+pe-export",
+      "export_name": "Be1ZEpbn9w9PW2ALVtlxDc26AMevNuNojI3sF5EcboqRVMArDuLQAI2El4z2lQJO",
+      "notes": "GameAssembly's gc/gchandle section is shifted one position relative to the UnityPlayer resolver anchors. il2cpp_gchandle_new_weakref is at RVA 0x66b120 (the resolver names this alias 'il2cpp_gchandle_new' anchor 122), NOT the anchor-123 alias 0x66b150. Body: pushes the track bool into r8, calls 0x63cf80 (GCHandle::NewWeakref, which passes track straight through as alloc_handle's type -> HANDLE_WEAK/HANDLE_WEAK_TRACK) into an Expected return slot, then extracts the Il2CppGCHandle. The anchor-123 alias (0x66b150, jmp 0x63d0f0) is actually il2cpp_gchandle_get_target (GCHandle::GetTarget body). il2cpp_gchandle_new_weakref(obj, track_resurrection) -> Il2CppGCHandle: the NON-owning weak sibling of il2cpp_gchandle_new. It registers a disappearing link, so il2cpp_gchandle_get_target returns null once the GC collects the object -- the authoritative 'collected?' signal that replaces the is_live_object klass heuristic on cached raid-scoped objects. This IS il2cpp's weak-link API: there is no il2cpp_gc_weak_link_new/get/free C export in the 6000.5.7 surface (the low-level primitive is il2cpp::gc::GarbageCollector::AddWeakLink/GetWeakLink/RemoveWeakLink, and this gchandle weakref is its only exported form); its get/free pair is shared with the strong handle and is resolved below as il2cpp_gchandle_get_target/free."
+    },
+    {
+      "name": "il2cpp_gchandle_get_target",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "unityplayer-resolver+pe-export",
+      "export_name": "LVFo9igZZjwpWllXlW1tS7YLQygKGM0uOL9agmsvoW1qmMSaTLQzYq6U73HKbFsn",
+      "notes": "GameAssembly's gc/gchandle section is shifted one position relative to the UnityPlayer resolver anchors. il2cpp_gchandle_get_target is at RVA 0x66b150 (leading E9 tail-jmp thunk to 0x63d0f0, the GCHandle::GetTarget body: handle_lookup + type check + GetWeakLink/entries[slot] read), NOT the anchor-124 alias 0x66b160. The anchor-124 alias (0x66b160, jmp 0x63d3d0) is actually il2cpp_gchandle_free (GCHandle::Free body). il2cpp_gchandle_get_target(gchandle) -> Il2CppObject*."
+    },
+    {
+      "name": "il2cpp_gchandle_free",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "unityplayer-resolver+pe-export",
+      "export_name": "qbKklkR9EGf6gHzdQf155AGxPocmPRuSDO7kcHZI3Q5slaOADD35Nxr2EnF7iEtW",
+      "notes": "GameAssembly's gc/gchandle section is shifted one position relative to the UnityPlayer resolver anchors. il2cpp_gchandle_free is at RVA 0x66b160 (leading E9 tail-jmp thunk to 0x63d3d0, the GCHandle::Free body: handle_lookup + type check + RemoveWeakLink/entries[slot]=NULL + vacate_slot), NOT the anchor-125 alias 0x66b170. The anchor-125 alias (0x66b170, call 0x63d580) is actually il2cpp_gchandle_foreach_get_target (WalkStrongGCHandleTargets). il2cpp_gchandle_free(gchandle) -> void."
+    },
+    {
+      "name": "il2cpp_gc_wbarrier_set_field",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "pe-export",
+      "export_name": "sdBSPXMOVrJGO7br5vJujcTex4UccRmhqTvoTaKS8wFYCzyUUpOu1k3tuwuUcJLd",
+      "notes": "il2cpp GC write barrier (Boehm WriteBarrier::GenericStore). RVA 0x66AFE0; alias confirmed against GameDump/135149322/GameAssembly_decrypted.dll export table and body (mov [rdx],r8 then the barrier mark). The barrier writes the slot itself, so callers must not store a second time; resolved through the compatibility profile for il2utils::try_write_field / Il2CppObjectInstance::set_field."
+    },
+    {
+      "name": "be_service_check",
+      "module": "UnityPlayer.dll",
+      "kind": "function",
+      "decrypt_gate": "plaintext",
+      "resolver": "native",
+      "rva": "0x104D220",
+      "patterns": [
+        "48 89 5C 24 20 56 48 83 EC 60 48 8B D9 E8 ? ? ? ? F2 0F 11 43 08 33 D2 33 C9 41 B8 01 00 00 00 90 FF 15"
+      ],
+      "required": false,
+      "fallback": "pattern",
+      "resolution_order": [
+        "native",
+        "pattern"
+      ],
+      "source": "unityplayer-text-call-sites",
+      "notes": "Re-derived for 1.3.5.1.48982 by unique pattern scan against UnityPlayer.dll's plaintext .text (no PDB exists for UnityPlayer, so this value is pattern-scan-derived, not PDB-named). The 12-byte prologue pattern matches exactly once in .text, at RVA 0x104E200 (was 0x104E830 on 48914); the body is byte-identical to 48914 apart from the OpenSCManagerA/OpenServiceA import call displacements (OpenSCManagerA at 0x104E20D, OpenServiceA at 0x104E222). The body runs the 9-iteration XOR loop decrypting 'BEService', calls OpenServiceA with SERVICE_QUERY_STATUS (4), then compares GetLastError against 0x424 (ERROR_SERVICE_DOES_NOT_EXIST). The launcher overwrites the entry with mov al,1; ret (B0 01 C3) to report 'service OK'. This is the only launcher-side BattlEye patch: UnityPlayer is a static import mapped at the parked entry point and its .text is plaintext, so the byte check passes. GameAssembly-side BE targets are still encrypted when the launcher reads them and are resolved in-process after il2cpp decryption, so they are deliberately not declared here."
+    },
+    {
+      "name": "unity6_body_class_from_name",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "native",
+      "rva": "0x66F680",
+      "patterns": [],
+      "required": true,
+      "fallback": "none",
+      "resolution_order": [
+        "native"
+      ],
+      "source": "unity6-tokenless-body",
+      "notes": "Unity 6 token-less Class::FromName body (image, namespaze, name) -> Il2CppClass*. The export is a 4-arg token-guarded wrapper that tail-calls this body. Semantic marker (REFRESH_RUNBOOK S4.2): cmp [rcx+0x30],0 - the image check. [49629: located at 49581 RVA + 0x1F0 by binary comparison]"
+    },
+    {
+      "name": "unity6_body_class_get_field_from_name",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "native",
+      "rva": "0x5F2850",
+      "patterns": [],
+      "required": true,
+      "fallback": "none",
+      "resolution_order": [
+        "native"
+      ],
+      "source": "unity6-tokenless-body",
+      "notes": "Unity 6 token-less Class::GetFieldFromName body (klass, name) -> FieldInfo*. Semantic marker (S4.2): walks [klass+0x80] fields, count [klass+0x124], stride 0x20 (shl rax,5). [49629: located at 49581 RVA + 0x1F0 by binary comparison]"
+    },
+    {
+      "name": "unity6_body_class_get_method_from_name",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "native",
+      "rva": "0x5F2910",
+      "patterns": [],
+      "required": true,
+      "fallback": "none",
+      "resolution_order": [
+        "native"
+      ],
+      "source": "unity6-tokenless-body",
+      "notes": "Unity 6 token-less Class::GetMethodFromName body (klass, name, argsCount, flags=0) -> MethodInfo*. Semantic marker (S4.2): mov esi,r9d (the flag), walks [klass+0x98]/[klass+0x120]. [49629: located at 49581 RVA + 0x1F0 by binary comparison]"
+    },
+    {
+      "name": "unity6_body_class_get_nested_types",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "native",
+      "rva": "0x5F2A10",
+      "patterns": [],
+      "required": true,
+      "fallback": "none",
+      "resolution_order": [
+        "native"
+      ],
+      "source": "unity6-tokenless-body",
+      "notes": "Unity 6 token-less Class::GetNestedTypes body (klass, iter) -> Il2CppClass*. Semantic marker (S4.2): first 20 of 21 bytes identical to the 48914 body, only the jz displacement moved. [49629: located at 49581 RVA + 0x1F0 by binary comparison]"
+    },
+    {
+      "name": "unity6_body_class_init",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "native",
+      "rva": "0x5F64B0",
+      "patterns": [],
+      "required": true,
+      "fallback": "none",
+      "resolution_order": [
+        "native"
+      ],
+      "source": "unity6-tokenless-body",
+      "notes": "Class::Init body (klass) -> full class init (methods 0x88, interfaces 0x90, fields 0x80, static_fields 0xA0, then publishes `initialized` 0x135 bit 1). Entry check `test byte [rcx+0x135],2`. Forced once by the boot-time resolver (il2cpp_offsets::boot_resolve); the per-frame path observes only. [49629: located at 49581 RVA + 0x1F0 by binary comparison]"
+    },
+    {
+      "name": "unity6_body_class_from_type",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "native",
+      "rva": "0x5F1E40",
+      "patterns": [],
+      "required": true,
+      "fallback": "none",
+      "resolution_order": [
+        "native"
+      ],
+      "source": "unity6-tokenless-body",
+      "notes": "Unity 6 token-less Class::FromIl2CppType body (type, throwOnError) -> Il2CppClass*. The public il2cpp_class_from_type export (RVA 0x66a550, UnityPlayer resolver anchor 61) is a token-verify wrapper (call 0x5EA360; jnz; mov dl,1; jmp this body) and il2cpp_class_from_il2cpp_type (0x669f90, anchor 34) tail-jmps the same body. Semantic marker (REFRESH_RUNBOOK S4.2): opens `movsx ecx,[rcx+0xa]` (type->type enum) then calls FromIl2CppTypeEnum, matching vm/Class.cpp:84. Hooked by class_init_observe.h to record classes at allocation, before Class::Init. [49629: located at 49581 RVA + 0x1F0 by binary comparison]"
+    },
+    {
+      "name": "unity6_body_class_get_methods_builder",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "native",
+      "rva": "0x6003E0",
+      "patterns": [],
+      "required": true,
+      "fallback": "none",
+      "resolution_order": [
+        "native"
+      ],
+      "source": "unity6-tokenless-body",
+      "notes": "Lazy methods builder (&klass->methods, name, klass) -> MethodInfo**. Called by il2cpp_class_get_methods to prime klass->methods (offset 0x88) over method_count (0x120); its own name-string is loaded via lea rcx,[rip+disp] (see unity6_body_get_methods_name). [49629: located at 49581 RVA + 0x1F0 by binary comparison]"
+    },
+    {
+      "name": "unity6_body_object_new",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "native",
+      "rva": "0x62FC40",
+      "patterns": [],
+      "required": true,
+      "fallback": "none",
+      "resolution_order": [
+        "native"
+      ],
+      "source": "unity6-tokenless-body",
+      "notes": "1-arg Object::New body (klass) -> Il2CppObject*. The export lands on a 3-arg object_get_virtual_method-style body; this is the real 1-arg body the stock il2cpp_api function forwards to. [49629: located at 49581 RVA + 0x1F0 by binary comparison]"
+    },
+    {
+      "name": "unity6_body_runtime_class_init",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "native",
+      "rva": "0x5FF8A0",
+      "patterns": [],
+      "required": true,
+      "fallback": "none",
+      "resolution_order": [
+        "native"
+      ],
+      "source": "unity6-tokenless-body",
+      "notes": "1-arg Runtime::ClassInit body (klass) that runs the cctor. Semantic marker (S4.2): cmp [rcx+0xE0],ebp - the initialized flag. The export is a pure thunk (jmp) to a 4-arg generic-init helper, not this body. [49629: located at 49581 RVA + 0x1F0 by binary comparison]"
+    },
+    {
+      "name": "unity6_body_string_new",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "native",
+      "rva": "0x686970",
+      "patterns": [],
+      "required": true,
+      "fallback": "none",
+      "resolution_order": [
+        "native"
+      ],
+      "source": "unity6-tokenless-body",
+      "notes": "1-arg String::New body (str) - strlen + String::NewLen. The export lands on il2cpp_string_chars (lea rax,[rcx+0x14]); this is the real 1-arg body. [49629: located at 49581 RVA + 0x1F0 by binary comparison]"
+    },
+    {
+      "name": "unity6_body_type_get_object",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "native",
+      "rva": "0x664790",
+      "patterns": [],
+      "required": true,
+      "fallback": "none",
+      "resolution_order": [
+        "native"
+      ],
+      "source": "unity6-tokenless-body",
+      "notes": "1-arg Reflection::GetTypeObject body (type) -> boxed System.Type. Semantic marker (S4.2): stores rcx, nulls [rsp+0x38], then calls. The export is a store-to-global stub. [49629: located at 49581 RVA + 0x1F0 by binary comparison]"
+    },
+    {
+      "name": "unity6_body_field_static_get_value",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "native",
+      "rva": "0x660310",
+      "patterns": [],
+      "required": true,
+      "fallback": "none",
+      "resolution_order": [
+        "native"
+      ],
+      "source": "unity6-tokenless-body",
+      "notes": "2-arg Field::StaticGetValue body (field, value). The export the resolver maps for il2cpp_field_static_get_value (0x66AE00) is a tail-jmp to the SET body (0x6455F0), so every read through it writes the caller's buffer into the field. Semantic markers (REFRESH_RUNBOOK S4.2): opens with `test byte ptr [field->type+8], 0x40` (FIELD_ATTRIBUTE_LITERAL), calls Class::SetupFields (0x5D9380, NOT Class::Init), and SetValueRaw copies field storage INTO *value -- the opposite direction of the set body at 0x6455F0 (which opens with Class::Init 0x5DB4F0 and copies *value INTO storage). [49629: located at 49581 RVA + 0x1F0 by binary comparison]"
+    },
+    {
+      "name": "unity6_body_field_static_set_value",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "native",
+      "rva": "0x6605B0",
+      "patterns": [],
+      "required": true,
+      "fallback": "none",
+      "resolution_order": [
+        "native"
+      ],
+      "source": "unity6-tokenless-body",
+      "notes": "2-arg Field::StaticSetValue body (field, value). The export the resolver maps for il2cpp_field_static_set_value (0x66AE10) is NOT this public 2-arg API: it is the generated-code thread-static store helper (static_base=rcx, FieldInfo*=rdx, value=r8), which does `movsxd r9,[rdx+0x18]; add r9,rcx; mov [r9],r8`. Semantic marker (S4.2): opens with Class::Init(field->parent) (call 0x5DB4F0) then `cmp [rsi+0x18],-1` (thread-static offset); it has NO FIELD_ATTRIBUTE_LITERAL test, which is the GET body's marker. [49629: located at 49581 RVA + 0x1F0 by binary comparison]"
+    },
+    {
+      "name": "be_client_init",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "resolver": "native",
+      "rva": "0x717E90",
+      "patterns": [
+        "40 53 55 56 41 56 48 83 EC 38 80 3D ? ? ? ? 00 41 0F B7 F1 41 8B E8 4C 8B F2 48 8B D9 0F 85 ? ? ? ? 48 8D 0D ? ? ? ? E8 ? ? ? ?"
+      ],
+      "required": false,
+      "fallback": "pattern",
+      "resolution_order": [
+        "native",
+        "pattern"
+      ],
+      "source": "pdb",
+      "notes": "BEClient::Init. PDB-named: BattlEye.BEClient::Init in GameAssembly.pdb resolves to RVA 0x6FCA30, exactly matching the earlier pattern-scan guess (masked byte-match of the 1.3.5.0.48914 body at 0x6FBA30 in GameAssembly_decrypted.dll). Patched in-process with xor eax,eax; ret (return false). Validation pattern (48-byte prologue, RIP-relative displacements wildcarded) added 2026-12 from the clean decrypted image; the 48982 body is byte-identical outside the patch bytes, so the same pattern validates both builds and satisfies the Bypass RVA+pattern requirement."
+    },
+    {
+      "name": "be_client_start",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "resolver": "native",
+      "rva": "0x714F80",
+      "patterns": [
+        "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 48 89 4C 24 08 41 54 41 56 41 57 48 83 EC 70 41 0F B7 F1 45 8B F0 4C 8B FA 48 8B D9 80 3D ? ? ?"
+      ],
+      "required": false,
+      "fallback": "pattern",
+      "resolution_order": [
+        "native",
+        "pattern"
+      ],
+      "source": "pdb",
+      "notes": "BEClient::Start. PDB-named: BattlEye.BEClient::Start in GameAssembly.pdb resolves to RVA 0x6F9B20, exactly matching the earlier pattern-scan guess (masked byte-match of the 1.3.5.0.48914 body at 0x6F8B20 in GameAssembly_decrypted.dll). Patched in-process with ret. Validation pattern (48-byte prologue, RIP-relative displacement wildcarded) added 2026-12 from the clean decrypted image; the 48982 body is byte-identical outside the patch byte, so the same pattern validates both builds and satisfies the Bypass RVA+pattern requirement."
+    },
+    {
+      "name": "run_validation_movenext",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "resolver": "native",
+      "rva": "0xB55080",
+      "patterns": [
+        "48 89 5C 24 10 48 89 4C 24 08 56 57 41 56 48 81 EC 90 00 00 00 48 8B D9 48 89 8C 24 C8 00 00 00 80 3D ? ? ? ? 00 0F 85 ? ? ? ? 48 8D 0D"
+      ],
+      "required": false,
+      "fallback": "pattern",
+      "resolution_order": [
+        "native",
+        "pattern"
+      ],
+      "source": "pdb",
+      "notes": "+<RunValidation>::MoveNext. PDB-named: EFT.AnticheatValidationOperation+<RunValidation>d__10::MoveNext in GameAssembly.pdb resolves to RVA 0xA17E90 (the d__10 is the compiler's async state-machine ordinal and is omitted from the stable name per REFRESH_RUNBOOK S3). Exactly matches the earlier pattern-scan guess (masked byte-match of the 1.3.5.0.48914 body at 0xA16D70 in GameAssembly_decrypted.dll). Patched in-process with ret. Validation pattern (48-byte prologue, RIP-relative displacements wildcarded) added 2026-12 from the clean decrypted image; the 48982 body is byte-identical outside the patch byte, so the same pattern validates both builds. [49629: unique pattern scan resolved this RVA]"
+    },
+    {
+      "name": "unitywebrequest_set_url",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "native",
+      "rva": null,
+      "patterns": [],
+      "required": false,
+      "fallback": "none",
+      "resolution_order": [
+        "native"
+      ],
+      "source": "pdb",
+      "notes": "UnityEngine.Networking.UnityWebRequest.set_url(string). PDB-named (dump.cs GameDump/135148982, TypeDefIndex 31629): public void set_url(string value), RVA 0x594DC00 Offset 0x594C600 VA 0x18594DC00. Native signature void set_url(UnityWebRequest* this, Il2CppString* value): rcx = the UnityWebRequest (m_UploadHandler @ 0x20), rdx = the URL string. This is the HTTP request-string choke point every EftClientBackendSession request reaches with the full assembled URL (String.Concat(BackendUrls.Main, \"/client/<endpoint>\")), used by module/http_wire_probe.h to observe the corrupting UTF-16 write (TA_DUMP_HTTP_WIRE). Code in GameAssembly's encrypted .text, so it is decrypt-gated and resolved in-process after il2cpp decryption."
+    },
+    {
+      "name": "unity6_body_movement_context_update_strength_curve_cache",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "native",
+      "rva": null,
+      "patterns": [],
+      "required": false,
+      "fallback": "none",
+      "resolution_order": [
+        "native"
+      ],
+      "source": "game-code-signature-scan",
+      "notes": "EFT.MovementContext.UpdateStrengthCurveCache; unique final store F3 0F 11 B3 8C 03 00 00 at +0x1B7. [49629: body not re-located; left unresolved so the optional guard skips install]"
+    },
+    {
+      "name": "unity6_body_movement_context_direct_apply_motion",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "native",
+      "rva": null,
+      "patterns": [],
+      "required": false,
+      "fallback": "none",
+      "resolution_order": [
+        "native"
+      ],
+      "source": "game-code-signature-scan",
+      "notes": "EFT.MovementContext.DirectApplyMotion; entry bytes 48 89 74 24 20 57 48 81 EC 80 00 00 00 and first motion read F2 0F 10 06 at +0x85. [49629: body not re-located; left unresolved so the optional guard skips install]"
+    },
+    {
+      "name": "unity6_body_simple_character_controller_single_move",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "native",
+      "rva": null,
+      "patterns": [],
+      "required": false,
+      "fallback": "none",
+      "resolution_order": [
+        "native"
+      ],
+      "source": "game-code-signature-scan",
+      "notes": "EFT.SimpleCharacterController.SingleMove; entry bytes 48 8B C4 48 89 58 10 48 89 68 18 48 89 70 20 and _currentPosition store F2 0F 11 B3 C0 00 00 00 at +0x304. [49629: body not re-located; left unresolved so the optional guard skips install]"
+    },
+    {
+      "name": "unity6_body_scope_overlay_renderer_record_lens",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "decrypt_gate": "code",
+      "resolver": "native",
+      "rva": null,
+      "patterns": [],
+      "required": false,
+      "fallback": "none",
+      "resolution_order": [
+        "native"
+      ],
+      "source": "game-code-signature-scan",
+      "notes": "RenderStackStructure.ScopeMaskRenderingStructure.ScopeOverlayRenderer.RecordLens; function entry immediately before the current call at 0x4AF7FE6 (old stale RVA 0x4AF7F90 was mid-function and crashed startup). [49629: body not re-located; left unresolved so the optional guard skips install]"
+    }
+  ]
+}

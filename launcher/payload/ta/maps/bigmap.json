@@ -1,0 +1,376 @@
+{
+    "id":  "bigmap",
+    "aliases":  [
+                    "bigmap",
+                    "customs",
+                    "customsplan"
+                ],
+    "svg":  "bigmap.svg",
+    "svg_layer":  "Ground_Level",
+    "projection":  "tarkov",
+    "coordinate_rotation":  180,
+    "bounds_corners":  [
+                           [
+                               698,
+                               -307
+                           ],
+                           [
+                               -372,
+                               237
+                           ]
+                       ],
+    "tile_path":  "https://assets.tarkov.dev/maps/customs_0.16/main/{z}/{x}/{y}.png",
+    "tile_size":  256,
+    "min_zoom":  2,
+    "max_zoom":  6,
+    "transform":  [
+                      0.239,
+                      168.65,
+                      0.239,
+                      136.35
+                  ],
+    "first_floor_layer":  "First_Floor",
+    "overlay_layers":  [
+                           {
+                               "name":  "Underground",
+                               "extents":  [
+                                               {
+                                                   "height_min":  -1000,
+                                                   "height_max":  0.5,
+                                                   "areas":  [
+                                                                 {
+                                                                     "min_x":  620,
+                                                                     "max_x":  635,
+                                                                     "min_z":  -137,
+                                                                     "max_z":  -125,
+                                                                     "label":  "ZB-1011"
+                                                                 },
+                                                                 {
+                                                                     "min_x":  458,
+                                                                     "max_x":  473,
+                                                                     "min_z":  -122,
+                                                                     "max_z":  -110,
+                                                                     "label":  "ZB-1012"
+                                                                 },
+                                                                 {
+                                                                     "min_x":  308,
+                                                                     "max_x":  314,
+                                                                     "min_z":  -184,
+                                                                     "max_z":  -173,
+                                                                     "label":  "Old Gas"
+                                                                 },
+                                                                 {
+                                                                     "min_x":  323,
+                                                                     "max_x":  349,
+                                                                     "min_z":  -88,
+                                                                     "max_z":  -32,
+                                                                     "label":  "Switch"
+                                                                 },
+                                                                 {
+                                                                     "min_x":  193,
+                                                                     "max_x":  219,
+                                                                     "min_z":  -158,
+                                                                     "max_z":  -137,
+                                                                     "label":  "ZB-013"
+                                                                 },
+                                                                 {
+                                                                     "min_x":  88,
+                                                                     "max_x":  122,
+                                                                     "min_z":  -61,
+                                                                     "max_z":  -40,
+                                                                     "label":  "Boiler"
+                                                                 }
+                                                             ]
+                                               }
+                                           ],
+                               "svg_layer":  "Underground_Level",
+                               "tile_path":  "https://assets.tarkov.dev/maps/customs_0.16/underground/{z}/{x}/{y}.png"
+                           },
+                           {
+                               "name":  "2nd Floor",
+                               "extents":  [
+                                               {
+                                                   "height_min":  2.7,
+                                                   "height_max":  6.5,
+                                                   "areas":  [
+                                                                 {
+                                                                     "min_x":  96,
+                                                                     "max_x":  116,
+                                                                     "min_z":  -101,
+                                                                     "max_z":  -83,
+                                                                     "label":  "Mechanic"
+                                                                 },
+																 {
+                                                                     "min_x":  73,
+                                                                     "max_x":  94,
+                                                                     "min_z":  -169,
+                                                                     "max_z":  -142,
+                                                                     "label":  "Laboratory"
+                                                                 },
+                                                                 {
+                                                                     "min_x":  341,
+                                                                     "max_x":  356,
+                                                                     "min_z":  -84,
+                                                                     "max_z":  -30,
+                                                                     "label":  "Switch"
+                                                                 },
+                                                                 {
+                                                                     "min_x":  577,
+                                                                     "max_x":  589,
+                                                                     "min_z":  -1,
+                                                                     "max_z":  10,
+                                                                     "label":  "Scav Checkpoint"
+                                                                 },
+                                                                 {
+                                                                     "min_x":  532,
+                                                                     "max_x":  580,
+                                                                     "min_z":  -134,
+                                                                     "max_z":  -104,
+                                                                     "label":  "Dead Scav Warehouse"
+                                                                 },
+                                                                 {
+                                                                     "min_x":  599,
+                                                                     "max_x":  625,
+                                                                     "min_z":  -139,
+                                                                     "max_z":  -120,
+                                                                     "label":  "Pump"
+                                                                 }
+                                                             ]
+                                               },
+											   {
+                                                   "height_min":  2.7,
+                                                   "height_max":  5.7,
+                                                   "areas":  [
+                                                                 {
+                                                                     "min_x":  165,
+                                                                     "max_x":  243,
+                                                                     "min_z":  125,
+                                                                     "max_z":  190,
+                                                                     "label":  "Dorms"
+                                                                 }
+                                                             ]
+                                               },
+                                               {
+                                                   "height_min":  5.7,
+                                                   "height_max":  1000,
+                                                   "areas":  [
+                                                                 {
+                                                                     "min_x":  532,
+                                                                     "max_x":  580,
+                                                                     "min_z":  -134,
+                                                                     "max_z":  -104,
+                                                                     "label":  "Dead Scav Warehouse"
+                                                                 },
+                                                                 {
+                                                                     "min_x":  -223,
+                                                                     "max_x":  -199,
+                                                                     "min_z":  -131,
+                                                                     "max_z":  -90,
+                                                                     "label":  "Big Red"
+                                                                 },
+                                                                 {
+                                                                     "min_x":  316,
+                                                                     "max_x":  336,
+                                                                     "min_z":  -95,
+                                                                     "max_z":  -52,
+                                                                     "label":  "Switch"
+                                                                 },
+                                                                 {
+                                                                     "min_x":  556,
+                                                                     "max_x":  584,
+                                                                     "min_z":  -92,
+                                                                     "max_z":  -46,
+                                                                     "label":  "USEC"
+                                                                 },
+                                                                 {
+                                                                     "min_x":  65,
+                                                                     "max_x":  93,
+                                                                     "min_z":  -22,
+                                                                     "max_z":  0,
+                                                                     "label":  "Construction"
+                                                                 },
+																 {
+                                                                     "min_x":  169,
+                                                                     "max_x":  239,
+                                                                     "min_z":  -33,
+                                                                     "max_z":  3,
+                                                                     "label":  "Skeleton"
+                                                                 },
+																 {
+                                                                     "min_x":  184,
+                                                                     "max_x":  222,
+                                                                     "min_z":  -160,
+                                                                     "max_z":  -94,
+                                                                     "label":  "Fortress"
+                                                                 }
+                                                             ]
+                                               },
+                                               {
+                                                   "height_min":  3.9,
+                                                   "height_max":  7.6,
+                                                   "areas":  [
+                                                                 {
+                                                                     "min_x":  22,
+                                                                     "max_x":  73,
+                                                                     "min_z":  -73,
+                                                                     "max_z":  -38,
+                                                                     "label":  "Warehouse 17"
+                                                                 }
+                                                             ]
+                                               },
+                                               {
+                                                   "height_min":  4.4,
+                                                   "height_max":  6.5,
+                                                   "areas":  [
+                                                                 {
+                                                                     "min_x":  100,
+                                                                     "max_x":  119,
+                                                                     "min_z":  -57,
+                                                                     "max_z":  -42,
+                                                                     "label":  "Boiler"
+                                                                 }
+                                                             ]
+                                               },
+                                               {
+                                                   "height_min":  4.6,
+                                                   "height_max":  7.9,
+                                                   "areas":  [
+                                                                 {
+                                                                     "min_x":  246,
+                                                                     "max_x":  284,
+                                                                     "min_z":  -79,
+                                                                     "max_z":  -1.4,
+                                                                     "label":  "Oilrig \u0026 Panda"
+                                                                 }
+                                                             ]
+                                               }
+                                           ],
+                               "svg_layer":  "Second_Floor",
+                               "tile_path":  "https://assets.tarkov.dev/maps/customs_0.16/2nd/{z}/{x}/{y}.png"
+                           },
+                           {
+                               "name":  "3rd Floor",
+                               "extents":  [
+                                               {
+                                                   "height_min":  5.7,
+                                                   "height_max":  1000,
+                                                   "areas":  [
+                                                                 {
+                                                                     "min_x":  165,
+                                                                     "max_x":  243,
+                                                                     "min_z":  125,
+                                                                     "max_z":  190,
+                                                                     "label":  "Dorms"
+                                                                 }
+                                                             ]
+                                               },
+                                               {
+                                                   "height_min":  7.7,
+                                                   "height_max":  11.3,
+                                                   "areas":  [
+                                                                 {
+                                                                     "min_x":  22,
+                                                                     "max_x":  73,
+                                                                     "min_z":  -73,
+                                                                     "max_z":  -38,
+                                                                     "label":  "Warehouse 17"
+                                                                 }
+                                                             ]
+                                               },
+                                               {
+                                                   "height_min":  6.7,
+                                                   "height_max":  11.6,
+                                                   "areas":  [
+                                                                 {
+                                                                     "min_x":  88,
+                                                                     "max_x":  126,
+                                                                     "min_z":  -65,
+                                                                     "max_z":  -35,
+                                                                     "label":  "Boiler"
+                                                                 }
+                                                             ]
+                                               },
+                                               {
+                                                   "height_min":  8,
+                                                   "height_max":  11.1,
+                                                   "areas":  [
+                                                                 {
+                                                                     "min_x":  246,
+                                                                     "max_x":  284,
+                                                                     "min_z":  -79,
+                                                                     "max_z":  -1.4,
+                                                                     "label":  "Oilrig \u0026 Panda"
+                                                                 }
+                                                             ]
+                                               }
+                                           ],
+                               "svg_layer":  "Third_Floor",
+                               "tile_path":  "https://assets.tarkov.dev/maps/customs_0.16/3rd/{z}/{x}/{y}.png"
+                           }
+                       ],
+    "static_markers": [
+        {"text": "ZB-013 Switch", "category": "Switch", "position": {"x": 352.230316, "y": 2.61458874, "z": -40.8052826}},
+        {"text": "Smugglers' Boat (Secret)", "category": "Secret", "position": {"x": -41.5100021, "y": -12.633, "z": 122.67}},
+        {"text": "Smugglers' Bunker (Secret)", "category": "Secret", "position": {"x": 463.18, "y": -1.46, "z": -112.36}},
+        {"text": "Tarcone Director's Office", "category": "LockedDoor", "position": {"x": -205.499237, "y": 8.110943, "z": -109.994392}},
+        {"text": "Portable Cabin", "category": "LockedDoor", "position": {"x": -251.320953, "y": 3.85700083, "z": -221.941071}},
+        {"text": "Trailer Park Portable Cabin", "category": "LockedDoor", "position": {"x": -194.560135, "y": 2.34600019, "z": -207.398911}},
+        {"text": "Factory Shortcut", "category": "LockedDoor", "position": {"x": 356.052551, "y": 2.34000182, "z": -14.5693512}},
+        {"text": "Unknown Cabin", "category": "LockedDoor", "position": {"x": 370.014923, "y": 2.15399933, "z": -50.08902}},
+        {"text": "Factory Shortcut", "category": "LockedDoor", "position": {"x": 356.957367, "y": 2.14515162, "z": -8.079105}},
+        {"text": "Dorm 114", "category": "LockedDoor", "position": {"x": 233.549591, "y": 0.889000237, "z": 159.682587}},
+        {"text": "Dorm 206", "category": "LockedDoor", "position": {"x": 230.641281, "y": 3.86939716, "z": 138.671631}},
+        {"text": "Dorm 105", "category": "LockedDoor", "position": {"x": 227.877258, "y": 0.8901995, "z": 135.61264}},
+        {"text": "Dorm 110", "category": "LockedDoor", "position": {"x": 231.0886, "y": 0.910999358, "z": 159.435349}},
+        {"text": "Dorm 104", "category": "LockedDoor", "position": {"x": 230.101257, "y": 0.8860002, "z": 134.913879}},
+        {"text": "Dorm Guard Desk", "category": "LockedDoor", "position": {"x": 225.517273, "y": 0.8858002, "z": 138.366241}},
+        {"text": "Dorm 204", "category": "LockedDoor", "position": {"x": 173.379211, "y": 3.83760285, "z": 150.356216}},
+        {"text": "Dorm 108", "category": "LockedDoor", "position": {"x": 177.473969, "y": 0.8406372, "z": 178.489075}},
+        {"text": "Dorm 314 Marked Room", "category": "LockedDoor", "position": {"x": 180.671432, "y": 6.84058475, "z": 183.722443}},
+        {"text": "Dorm 218", "category": "LockedDoor", "position": {"x": 190.192383, "y": 3.84178257, "z": 175.3542}},
+        {"text": "Dorm 118", "category": "LockedDoor", "position": {"x": 194.794083, "y": 0.830601, "z": 174.546783}},
+        {"text": "Dorm 220", "category": "LockedDoor", "position": {"x": 193.957886, "y": 3.831203, "z": 174.821625}},
+        {"text": "Dorm 308", "category": "LockedDoor", "position": {"x": 177.4756, "y": 6.850606, "z": 178.488113}},
+        {"text": "Dorm 315", "category": "LockedDoor", "position": {"x": 179.284683, "y": 6.830814, "z": 174.810455}},
+        {"text": "Dorm 214", "category": "LockedDoor", "position": {"x": 178.105484, "y": 3.83598375, "z": 183.746643}},
+        {"text": "Dorm 203", "category": "LockedDoor", "position": {"x": 176.041077, "y": 3.83258247, "z": 150.26828}},
+        {"text": "Dorm 103", "category": "LockedDoor", "position": {"x": 175.734467, "y": 0.820169449, "z": 149.366577}},
+        {"text": "Dorm 306", "category": "LockedDoor", "position": {"x": 174.544632, "y": 6.828404, "z": 157.45575}},
+        {"text": "Dorm 303", "category": "LockedDoor", "position": {"x": 176.039612, "y": 6.82898426, "z": 150.268463}},
+        {"text": "Gas Station Storage Room", "category": "LockedDoor", "position": {"x": 415.416443, "y": 2.18918633, "z": 35.6602058}},
+        {"text": "Gas Station Office", "category": "LockedDoor", "position": {"x": 415.779572, "y": 2.17909455, "z": 38.5554962}},
+        {"text": "USEC Stash", "category": "LockedDoor", "position": {"x": 562.780945, "y": 2.216738, "z": -58.9465332}},
+        {"text": "USEC Stash", "category": "LockedDoor", "position": {"x": 568.747131, "y": 2.193743, "z": -50.85814}},
+        {"text": "Orange Tanker Truck", "category": "LockedDoor", "position": {"x": 101.818916, "y": 3.44780731, "z": -5.54527664}},
+        {"text": "Military Checkpoint", "category": "LockedDoor", "position": {"x": 577.6575, "y": 0.8078748, "z": 4.049543}},
+        {"text": "ZB-013", "category": "LockedDoor", "position": {"x": 198.927917, "y": -1.779768, "z": -146.172791}},
+        {"text": "Portable Bunkhouse", "category": "LockedDoor", "position": {"x": 202.664337, "y": 4.73085976, "z": 11.72344}},
+        {"text": "Company Director Room", "category": "LockedDoor", "position": {"x": 96.02269, "y": 8.23889, "z": -58.42183}}
+    ],
+    "labels": [
+        {"text": "Big Red", "position": {"x": -215, "y": 0, "z": -119}},
+        {"text": "Dorms", "position": {"x": 200, "y": 0, "z": 150}},
+        {"text": "New Gas", "position": {"x": 404, "y": 0, "z": 31}},
+        {"text": "Old Gas", "position": {"x": 331, "y": 0, "z": -173}},
+        {"text": "Fortress", "position": {"x": 201, "y": 0, "z": -127}},
+        {"text": "Crackhouse", "position": {"x": 83, "y": 0, "z": -153}},
+        {"text": "Streamer House", "position": {"x": 567, "y": 0, "z": -67}},
+        {"text": "Main Bridge", "position": {"x": -69, "y": 0, "z": 7}},
+        {"text": "Sniper Hill", "position": {"x": 110, "y": 0, "z": 85}},
+        {"text": "Storage", "position": {"x": -288, "y": 0, "z": -134}},
+        {"text": "Trailer Park", "position": {"x": -211, "y": 0, "z": -219}},
+        {"text": "Junk Bridge", "position": {"x": -66, "y": 0, "z": 46}},
+        {"text": "Repair Shop", "position": {"x": 106, "y": 0, "z": -90}},
+        {"text": "Sniper Ridge", "position": {"x": 491, "y": 0, "z": 63}},
+        {"text": "Old Construction", "position": {"x": 75, "y": 0, "z": -9}},
+        {"text": "Skeleton", "position": {"x": 200, "y": 0, "z": -13}},
+        {"text": "Warehouse 3", "position": {"x": 390, "y": 0, "z": -94}},
+        {"text": "Depot", "position": {"x": 472, "y": 0, "z": -67}},
+        {"text": "Warehouse 7", "position": {"x": 555, "y": 0, "z": -118}},
+        {"text": "Military Checkpoint", "position": {"x": 572, "y": 0, "z": 0}},
+        {"text": "Bus Station", "position": {"x": 238, "y": 0, "z": 53}},
+        {"text": "Warehouse 4", "position": {"x": 333, "y": 1, "z": -67}},
+        {"text": "Powerline Tower", "position": {"x": 497, "y": 0, "z": 110}},
+        {"text": "Warehouse 17", "position": {"x": 46, "y": 0, "z": -59}}
+    ]
+}

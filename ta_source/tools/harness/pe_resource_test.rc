@@ -1,0 +1,10 @@
+// RCDATA for the pe_resource harness. See run_windows.bat and README.md.
+//
+// The ids deliberately mirror the shipped layout -- 1200 in the minimap range,
+// 1300 in the locale range -- so a failure here is about the same code path the
+// mod takes, not about an id the mod never uses. 1201 is the control: declared
+// by nothing, so the reader must report "the section was reached, this id was
+// not in it" rather than "no RCDATA at all". That distinction is the difference
+// between a packaging problem and a lookup problem.
+1200 RCDATA "pe_resource_payload.txt"
+1300 RCDATA "pe_resource_payload.txt"

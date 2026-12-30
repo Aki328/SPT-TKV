@@ -1,0 +1,101 @@
+{
+    "id":  "factory",
+    "aliases":  [
+                    "factory4",
+                    "factory4_day",
+                    "factory4_night",
+                    "factory",
+                    "night-factory"
+                ],
+    "svg":  "factory.svg",
+    "svg_layer":  "Ground_Floor",
+    "projection":  "tarkov",
+    "coordinate_rotation":  90,
+    "abstract_coordinate_rotation":  270,
+    "bounds_corners":  [
+                           [
+                               77,
+                               -64.5
+                           ],
+                           [
+                               -65.5,
+                               67.4
+                           ]
+                       ],
+    "tile_path":  "https://assets.tarkov.dev/maps/factory/main/{z}/{x}/{y}.png",
+    "tile_size":  256,
+    "min_zoom":  1,
+    "max_zoom":  6,
+    "transform":  [
+                      1.629,
+                      119.9,
+                      1.629,
+                      139.3
+                  ],
+    "overlay_layers":  [
+                           {
+                               "name":  "2nd Floor",
+                               "extents":  [
+                                               {
+                                                   "height_min":  3,
+                                                   "height_max":  6
+                                               }
+                                           ],
+                               "svg_layer":  "Second_Floor",
+                               "tile_path":  "https://assets.tarkov.dev/maps/factory/2nd/{z}/{x}/{y}.png"
+                           },
+                           {
+                               "name":  "3rd Floor",
+                               "extents":  [
+                                               {
+                                                   "height_min":  6,
+                                                   "height_max":  10000
+                                               }
+                                           ],
+                               "svg_layer":  "Third_Floor",
+                               "tile_path":  "https://assets.tarkov.dev/maps/factory/3rd/{z}/{x}/{y}.png"
+                           },
+                           {
+                               "name":  "Tunnels",
+                               "extents":  [
+                                               {
+                                                   "height_min":  -10000,
+                                                   "height_max":  -1
+                                               }
+                                           ],
+                               "svg_layer":  "Basement",
+                               "tile_path":  "https://assets.tarkov.dev/maps/factory/tunnels/{z}/{x}/{y}.png"
+                           }
+                       ],
+    "static_markers": [
+        {"text": "Smugglers' Passage (Secret)", "category": "Secret", "position": {"x": 48.026, "y": -1.61300015, "z": -28.8580017}},
+        {"text": "Locked Office", "category": "LockedDoor", "position": {"x": 29.1163082, "y": 9.08, "z": 36.51697}},
+        {"text": "Med Tent", "category": "LockedDoor", "position": {"x": -19.077774, "y": 1.44520187, "z": -48.57139}},
+        {"text": "Cellars", "category": "LockedDoor", "position": {"x": 66.8279953, "y": -1.60700011, "z": -29.3244076}},
+        {"text": "Terraroup Storage Room", "category": "LockedDoor", "position": {"x": -20.4309616, "y": -1.51576364, "z": 44.06125}}
+    ],
+    "labels": [
+        {"text": "Pit", "position": {"x": 0, "y": 0, "z": 17}},
+        {"text": "Underground Stash", "position": {"x": -2, "y": 0, "z": -22}},
+        {"text": "Boilers", "position": {"x": 56, "y": 0, "z": 6}},
+        {"text": "Pumping Station", "position": {"x": 42, "y": 0, "z": -12}},
+        {"text": "Glass Hall", "position": {"x": 70, "y": 0, "z": -15}},
+        {"text": "Forklifts", "position": {"x": 66, "y": 0, "z": -41}},
+        {"text": "East Halls", "position": {"x": 45, "y": 0, "z": -40}},
+        {"text": "Heli Crash", "position": {"x": 33, "y": 0, "z": -6}},
+        {"text": "Rafters", "position": {"x": 19, "y": 0, "z": 6}},
+        {"text": "Silos", "position": {"x": 5, "y": 0, "z": 11}},
+        {"text": "Connector", "position": {"x": 30, "y": 0, "z": 18}},
+        {"text": "Sky Bridge", "position": {"x": 35, "y": 0, "z": 28}},
+        {"text": "North Stairs", "position": {"x": 36.5, "y": 0, "z": 38}},
+        {"text": "Locked Office", "position": {"x": 30, "y": 0, "z": 40}},
+        {"text": "Breach Room", "position": {"x": 24, "y": 0, "z": 40}},
+        {"text": "Main Office", "position": {"x": 16, "y": 0, "z": 40}},
+        {"text": "South Stairs", "position": {"x": 9, "y": 0, "z": 40}},
+        {"text": "Platform", "position": {"x": -2, "y": 0, "z": 36}},
+        {"text": "Blue Containers", "position": {"x": -17, "y": 0, "z": 50}},
+        {"text": "Wood Room", "position": {"x": -45, "y": 0, "z": 61}},
+        {"text": "Scav Bunker", "position": {"x": -20, "y": 0, "z": 23}},
+        {"text": "Med Tent", "position": {"x": -18, "y": 0, "z": -28}}
+    ]
+}

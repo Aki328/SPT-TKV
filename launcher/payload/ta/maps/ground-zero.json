@@ -1,0 +1,121 @@
+{
+    "id":  "ground-zero",
+    "aliases":  [
+                    "Sandbox",
+                    "Sandbox_high",
+                    "Sandbox_start",
+                    "ground-zero",
+                    "ground-zero-21"
+                ],
+    "svg":  "ground-zero.svg",
+    "svg_layer":  "Ground_Level",
+    "projection":  "tarkov",
+    "coordinate_rotation":  180,
+    "bounds_corners":  [
+                           [
+                               249,
+                               -124
+                           ],
+                           [
+                               -99,
+                               364
+                           ]
+                       ],
+    "tile_path":  "https://assets.tarkov.dev/maps/groundzero/main_summer/{z}/{x}/{y}.png",
+    "tile_size":  256,
+    "min_zoom":  1,
+    "max_zoom":  6,
+    "transform":  [
+                      0.524,
+                      167.3,
+                      0.524,
+                      65.1
+                  ],
+    "first_floor_layer":  "First_Floor",
+    "overlay_layers":  [
+                           {
+                               "name":  "Garage",
+                               "extents":  [
+                                               {
+                                                   "height_min":  -1000,
+                                                   "height_max":  21,
+                                                   "areas":  [
+                                                                 {
+                                                                     "min_x":  43,
+                                                                     "max_x":  117,
+                                                                     "min_z":  -100,
+                                                                     "max_z":  190,
+                                                                     "label":  "Garage"
+                                                                 },
+                                                                 {
+                                                                     "min_x":  117,
+                                                                     "max_x":  143,
+                                                                     "min_z":  49,
+                                                                     "max_z":  80,
+                                                                     "label":  "Underpass"
+                                                                 }
+                                                             ]
+                                               }
+                                           ],
+                               "svg_layer":  "Underground_Level",
+                               "tile_path":  "https://assets.tarkov.dev/maps/groundzero/garage/{z}/{x}/{y}.png"
+                           },
+                           {
+                               "name":  "2nd Floor",
+                               "extents":  [
+                                               {
+                                                   "height_min":  28,
+                                                   "height_max":  32.3
+                                               },
+                                               {
+                                                   "height_min":  26,
+                                                   "height_max":  31,
+                                                   "areas":  [
+                                                                 {
+                                                                     "min_x":  91,
+                                                                     "max_x":  98,
+                                                                     "min_z":  216,
+                                                                     "max_z":  228,
+                                                                     "label":  "M Showroom"
+                                                                 }
+                                                             ]
+                                               }
+                                           ],
+                               "svg_layer":  "Second_Floor",
+                               "tile_path":  "https://assets.tarkov.dev/maps/groundzero/2nd/{z}/{x}/{y}.png"
+                           },
+                           {
+                               "name":  "3rd Floor",
+                               "extents":  [
+                                               {
+                                                   "height_min":  32.3,
+                                                   "height_max":  1000
+                                               }
+                                           ],
+                               "svg_layer":  "Third_Floor",
+                               "tile_path":  "https://assets.tarkov.dev/maps/groundzero/3rd/{z}/{x}/{y}.png"
+                           }
+                       ],
+    "static_markers": [
+        {"text": "Tartowers Sales Office (Secret)", "category": "Secret", "position": {"x": 190.804, "y": 17.6449986, "z": 133.388992}},
+        {"text": "Underground Parking Utility Room", "category": "LockedDoor", "position": {"x": 107.056, "y": 13.499, "z": 50.6362534}},
+        {"text": "TerraGroup Science Offices", "category": "LockedDoor", "position": {"x": -17.975647, "y": 30.7062054, "z": 58.5532341}},
+        {"text": "Unity Credit Bank Cash Register", "category": "LockedDoor", "position": {"x": 58.2430344, "y": 24.5026741, "z": 172.438}},
+        {"text": "Horse Restaurant Toilet", "category": "LockedDoor", "position": {"x": 120.074966, "y": 25.4368019, "z": 149.382675}}
+    ],
+    "labels": [
+        {"text": "TerraGroup", "position": {"x": -50, "y": 0, "z": 0}},
+        {"text": "Skyside", "position": {"x": 150, "y": 0, "z": 1}},
+        {"text": "Fusion", "position": {"x": 141, "y": 0, "z": 142}},
+        {"text": "Empire", "position": {"x": 14, "y": 0, "z": 201}},
+        {"text": "Capital Insight", "position": {"x": 115, "y": 0, "z": 285}},
+        {"text": "Nakatani", "position": {"x": 2, "y": 0, "z": 324}},
+        {"text": "Elemental Global", "position": {"x": 80, "y": 0, "z": -118}},
+        {"text": "Oasis", "position": {"x": 115, "y": 22, "z": 104}},
+        {"text": "ASAP Winery", "position": {"x": 115, "y": 22, "z": 30}},
+        {"text": "Tarbank", "position": {"x": 43, "y": 0, "z": 150}},
+        {"text": "GAGRIN Hotel", "position": {"x": 58, "y": 0, "z": 234}},
+        {"text": "M Showroom", "position": {"x": 97, "y": 0, "z": 223}},
+        {"text": "Science Offices", "position": {"x": -13, "y": 29, "z": 48}}
+    ]
+}

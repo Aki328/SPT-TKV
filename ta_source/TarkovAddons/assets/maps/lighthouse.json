@@ -1,0 +1,70 @@
+{
+    "id":  "lighthouse",
+    "aliases":  [
+                    "Lighthouse",
+                    "lighthouse"
+                ],
+    "svg":  "lighthouse.svg",
+    "svg_layer":  "Ground_Level",
+    "projection":  "tarkov",
+    "coordinate_rotation":  180,
+    "bounds_corners":  [
+                           [
+                               515,
+                               -998
+                           ],
+                           [
+                               -545,
+                               725
+                           ]
+                       ],
+    "min_zoom":  1,
+    "max_zoom":  6,
+    "transform":  [
+                      0.2,
+                      0,
+                      0.2,
+                      0
+                  ],
+    "static_markers": [
+        {"text": "Passage by the Lake (Secret)", "category": "Secret", "position": {"x": -360.0, "y": 27.19, "z": -564.87}},
+        {"text": "Convenience Store Storage Room", "category": "LockedDoor", "position": {"x": -58.5892944, "y": 6.55390024, "z": -292.9962}},
+        {"text": "Shared Bedroom", "category": "LockedDoor", "position": {"x": 328.6411, "y": 6.041643, "z": 487.244019}},
+        {"text": "Conference Room", "category": "LockedDoor", "position": {"x": 333.8, "y": 6.0705, "z": 519.1168}},
+        {"text": "Merin Trunk", "category": "LockedDoor", "position": {"x": 91.1099854, "y": 8.382999, "z": -130.918991}},
+        {"text": "Radar Station Commandant Room", "category": "LockedDoor", "position": {"x": 355.204, "y": 16.545002, "z": 549.386963}},
+        {"text": "Hillside House", "category": "LockedDoor", "position": {"x": -147.043427, "y": 12.66918, "z": -243.326172}},
+        {"text": "Operating Room", "category": "LockedDoor", "position": {"x": 32.899, "y": 5.93999767, "z": -636.186}},
+        {"text": "Water Treatment Plant Storage Room", "category": "LockedDoor", "position": {"x": -120.901962, "y": 5.938982, "z": -736.4641}},
+        {"text": "Rogue USEC Barrack", "category": "LockedDoor", "position": {"x": -176.519043, "y": 5.939995, "z": -654.164063}},
+        {"text": "Police Car", "category": "LockedDoor", "position": {"x": 83.79875, "y": 6.61099958, "z": -553.2562}},
+        {"text": "Rogue USEC Workshop", "category": "LockedDoor", "position": {"x": -168.6745, "y": 5.798998, "z": -497.287079}},
+        {"text": "Rogue USEC Stash", "category": "LockedDoor", "position": {"x": 47.3759, "y": 5.67344, "z": -553.3956}},
+        {"text": "Leon's hideout", "category": "LockedDoor", "position": {"x": -74.92, "y": 9.05, "z": -291.2}},
+        {"text": "USEC cottage room", "category": "LockedDoor", "position": {"x": -110.72, "y": 20.9, "z": -14.23}}
+    ],
+    "labels": [
+        {"text": "Train Yard", "position": {"x": -30, "y": 0, "z": -882}},
+        {"text": "Drug Lab", "position": {"x": -120, "y": 0, "z": -841}},
+        {"text": "Water Treatment", "position": {"x": -65, "y": 0, "z": -600}},
+        {"text": "Plant 1", "position": {"x": 40, "y": 0, "z": -618}},
+        {"text": "Plant 2", "position": {"x": -98, "y": 0, "z": -742}},
+        {"text": "Plant 3", "position": {"x": -189, "y": 0, "z": -665}},
+        {"text": "Pipes", "position": {"x": -182, "y": 0, "z": -552}},
+        {"text": "Gunner Nest", "position": {"x": 18, "y": 0, "z": -453}},
+        {"text": "Island", "position": {"x": -177, "y": 0, "z": -356}},
+        {"text": "Cabins", "position": {"x": -278, "y": 0, "z": -323}},
+        {"text": "Cottages", "position": {"x": -162, "y": 0, "z": -225}},
+        {"text": "Convenience", "position": {"x": -55, "y": 0, "z": -288}},
+        {"text": "Red Brick", "position": {"x": -75, "y": 0, "z": -284}},
+        {"text": "Hillside", "position": {"x": -147, "y": 0, "z": -247}},
+        {"text": "Boathouses", "position": {"x": 125, "y": 0, "z": -153}},
+        {"text": "Dead Tree", "position": {"x": 62, "y": 0, "z": -60}},
+        {"text": "Construction", "position": {"x": 0, "y": 0, "z": -188}},
+        {"text": "Pikes Peak Resort", "position": {"x": -107, "y": 0, "z": -53}},
+        {"text": "Grand Chalet", "position": {"x": -133, "y": 0, "z": 100}},
+        {"text": "Tennis Court", "position": {"x": -70, "y": 0, "z": 129}},
+        {"text": "Lightkeeper Island", "position": {"x": 382, "y": 0, "z": 496}},
+        {"text": "Crash Site", "position": {"x": -125, "y": 0, "z": 296}}
+    ]
+}

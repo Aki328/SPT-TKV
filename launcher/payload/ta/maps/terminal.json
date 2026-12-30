@@ -1,0 +1,30 @@
+{
+    "id":  "terminal",
+    "aliases":  [
+                    "Terminal",
+                    "terminal"
+                ],
+    "svg":  "terminal.svg",
+    "svg_layer":  "Ground_Level",
+    "projection":  "tarkov",
+    "coordinate_rotation":  180,
+    "bounds_corners":  [
+                           [
+                               463,
+                               -580
+                           ],
+                           [
+                               -433,
+                               475
+                           ]
+                       ],
+    "min_zoom":  2,
+    "max_zoom":  6,
+    "transform":  [
+                      0.2,
+                      0,
+                      0.2,
+                      0
+                  ],
+    "first_floor_layer":  "First_Floor"
+}

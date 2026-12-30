@@ -1,0 +1,58 @@
+{
+    "id":  "woods",
+    "aliases":  [
+                    "Woods",
+                    "woods"
+                ],
+    "svg":  "woods.svg",
+    "svg_layer":  "Ground_Level",
+    "projection":  "tarkov",
+    "coordinate_rotation":  180,
+    "bounds_corners":  [
+                           [
+                               646,
+                               -914
+                           ],
+                           [
+                               -761,
+                               442
+                           ]
+                       ],
+    "tile_path":  "https://assets.tarkov.dev/maps/woods/main_0.16/{z}/{x}/{y}.png",
+    "min_zoom":  2,
+    "max_zoom":  6,
+    "transform":  [
+                      0.1855,
+                      112.95,
+                      0.1855,
+                      167.85
+                  ],
+    "static_markers": [
+        {"text": "Railway Bridge to Tarkov (Secret)", "category": "Secret", "position": {"x": -730.43, "y": 8.7, "z": 129.32}},
+        {"text": "Yotota Car", "category": "LockedDoor", "position": {"x": -0.1508789, "y": -0.680201769, "z": -61.946167}},
+        {"text": "ZB-014", "category": "LockedDoor", "position": {"x": 448.623047, "y": -13.269, "z": 65.5839844}},
+        {"text": "Shatun's hideout", "category": "LockedDoor", "position": {"x": -512.66, "y": 15.51, "z": -387.99}},
+        {"text": "Old House", "category": "LockedDoor", "position": {"x": -655.1675, "y": 8.68574, "z": 183.086014}}
+    ],
+    "labels": [
+        {"text": "Sawmill", "position": {"x": 10, "y": 0, "z": -3}},
+        {"text": "Scav Town", "position": {"x": -485, "y": 0, "z": -390}},
+        {"text": "Old Sawmill", "position": {"x": -517, "y": 0, "z": -210}},
+        {"text": "Cultist Village", "position": {"x": -80, "y": 0, "z": -705}},
+        {"text": "USEC Camp", "position": {"x": 290, "y": 0, "z": -475}},
+        {"text": "Military Camp", "position": {"x": -188, "y": 0, "z": 235}},
+        {"text": "Ponds", "position": {"x": -5, "y": 0, "z": -515}},
+        {"text": "Crash Site", "position": {"x": -252, "y": 0, "z": -37}},
+        {"text": "Checkpoint", "position": {"x": 239, "y": 0, "z": -65}},
+        {"text": "Shack", "position": {"x": 244, "y": 0, "z": 125}},
+        {"text": "Lumber", "position": {"x": -16, "y": 0, "z": -122}},
+        {"text": "Cabins", "position": {"x": -3, "y": 0, "z": -74}},
+        {"text": "Bus Stop", "position": {"x": -234, "y": 0, "z": 368}},
+        {"text": "Jaeger's Camp", "position": {"x": -327, "y": 0, "z": 19}},
+        {"text": "Sniper Rock", "position": {"x": 85, "y": 0, "z": -147}},
+        {"text": "Convoy", "position": {"x": 200, "y": 0, "z": -606}},
+        {"text": "ZB-016", "position": {"x": -397, "y": 6, "z": 18}},
+        {"text": "ZB-014", "position": {"x": 438, "y": 0, "z": 65}},
+        {"text": "Train Depot", "position": {"x": -657, "y": 0, "z": 138}}
+    ]
+}

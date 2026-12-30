@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "profile": {
+    "id": "eft-1.3.5.0.48914",
+    "game_version": "1.3.5.0.48914",
+    "architecture": "x64",
+    "status": "staged",
+    "il2cpp_runtime": "unity6000",
+    "provenance": {
+      "source_kind": "pdb-public+unityplayer-resolver+pe-header",
+      "isil_reference": "135048914",
+      "verified_at": "2026-11-25",
+      "oracle_sha256": {
+        "GameAssembly.dll": "5eca072f4de03f7ac61d52bba17078ad80ed282d632d49a4db1053bf3f5625af",
+        "GameAssembly.pdb": "e617eab46caf2ed616d8c0d877b2e75235e3fc40edf93ac8b58716465c5c2d21",
+        "UnityPlayer.dll": "0c093e61ab9bfcc9dc7147469a2d895360ac91bfaf5850ab6d7884dccba04b3b",
+        "il2cpp-api-functions.h": "faab014712db9024df2b94312dc872d58ca911299a74d8282484c10a3654bc8e"
+      },
+      "notes": "Unity 6000.5.7f1 (0c6bc16b2908), IL2CPP v107 ABI from the supplied Unity source archive. The decrypted metadata is v107 (sanity 0xFAB11BAF), matching Unity 6000.5.7f1's IL2CPP ABI. Module identities and raw .text hashes were measured from TarkovAddons/GameDump/135048914. GameAssembly.dll's raw export directory is a valid byte-level existence/RVA oracle, but its obfuscated names do not identify semantic IL2CPP APIs. The 17 semantic-to-obfuscated mappings were recovered from UnityPlayer.dll's ordered IL2CPP resolver and independently confirmed by exact public-function names and RVAs in GameAssembly.pdb. The PDB CodeView GUID matches the decrypted GameAssembly.dll's RSDS record (the pdb_windows generator patches it to match), so the GUID, the exact PDB SHA-256, and all 17 public-name/RVA matches bind that oracle. Section bases are read from the PE section headers rather than the PDB. Resolver diagnostic IL2CPP_API_NAME_N labels the alias that follows it; the zero-based order matches il2cpp-api-functions.h, except the three domain APIs are rotated in the game (assembly_open, get_assemblies, domain_get) -- see the il2cpp_domain_assembly_open symbol note -- and the contiguous class-section block from il2cpp_bounded_array_class_get through il2cpp_stats_get_value is left-rotated by one position, which shifts every il2cpp_class_* anchor down by one (see the il2cpp_class_from_name symbol note). Runtime resolution and in-game behavior are not yet verified, so this profile is staged rather than validated. The only anti-cheat patch target declared here is be_service_check, re-derived for Unity 6 from UnityPlayer.dll's plaintext .text (see its symbol notes); the launcher patches it at the parked entry point to keep the game alive past the BattlEye service check. GameAssembly-side BattlEye/HWID targets are intentionally omitted: GameAssembly's executable sections are encrypted on disk and at launcher patch time, so those addresses must be re-derived in-process after il2cpp decryption rather than carried as launcher-side RVA/pattern pairs."
+    }
+  },
+  "modules": {
+    "GameAssembly.dll": {
+      "size": 132706304,
+      "pe_timestamp": "0x6B033115",
+      "text_sha256": "fab7b5ef69ddf123b511731a88fc12e7389b24307fd5464a845db10b1cc21626"
+    },
+    "UnityPlayer.dll": {
+      "size": 35934208,
+      "pe_timestamp": "0x6AEA0BF9",
+      "text_sha256": "b10bdfa37b412ac9b055a5b3168115d52c5771d46433eefe13aaeae55f6d3e51"
+    }
+  },
+  "symbols": [
+    {
+      "name": "il2cpp_array_new",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "pdb-public+unityplayer-resolver",
+      "export_name": "WfD1EVqxncS1777h4gy6EnUu9b6EXwrCMH7c4yUi37VZrvEWt9ie6VNRui2DZWK0",
+      "notes": "PDB public function and UnityPlayer resolver agree at RVA 0x669220."
+    },
+    {
+      "name": "il2cpp_class_from_name",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "pdb-public+unityplayer-resolver",
+      "export_name": "E1EA2fn34UwDc57jWXNqjOrggr4UuRJsk5jdZFmS0zsI5krp3xDsPhI6JxtKkDJm",
+      "notes": "PDB public function and UnityPlayer resolver agree at RVA 0x669310. Unity 6 public signature is (const Il2CppImage*, const char* namespaze, const char* name); the export is a 4-arg wrapper that verifies the caller token then forwards (image, namespaze, name) to the per-image name->class hash-map lookup (image->nameToClassHashTable at Il2CppImage offset 0x30). The game shifts this one anchor up from the stock header (header 36 -> anchor 35); the 0x669370 anchor the stock header names il2cpp_class_from_name is actually il2cpp_class_from_system_type."
+    },
+    {
+      "name": "il2cpp_class_get_fields",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "pdb-public+unityplayer-resolver",
+      "export_name": "rQ9VGNmE1yPBulgkAllkNbagRgM5JFdouZ8dNZSCVxiAG0dg70ebjddtQ2dzaq5v",
+      "notes": "PDB public function and UnityPlayer resolver agree at RVA 0x6693E0. Unity 6 field-table access is lazy: the wrapper verifies the caller token, primes klass->fields (Il2CppClass offset 0x80) via Class::Init, and iterates field_count (0x124) FieldInfo entries."
+    },
+    {
+      "name": "il2cpp_class_get_interfaces",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "pdb-public+unityplayer-resolver",
+      "export_name": "p4WgFFhDMez8CPM9qqCH66mq2UT20xnIMyhTasKXf32nX51QnTqzssovSGoUVpNo",
+      "notes": "PDB public function and UnityPlayer resolver agree at RVA 0x6694F0. Unity 6 interface-table access is lazy: iterates klass->implementedInterfaces (Il2CppClass offset 0x90) over interfaces_count (0x12C)."
+    },
+    {
+      "name": "il2cpp_class_get_methods",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "pdb-public+unityplayer-resolver",
+      "export_name": "FMJfKJuB7WRzCe6rSG3wMCCA5xiVNz4be4GRiZW2tO25D9JYm3pZxo2ijiknAJYI",
+      "notes": "PDB public function and UnityPlayer resolver agree at RVA 0x6695F0. Unity 6 method-table access is lazy: the wrapper verifies the caller token, primes klass->methods (Il2CppClass offset 0x88), and iterates method_count (0x120) MethodInfo* entries."
+    },
+    {
+      "name": "il2cpp_class_get_nested_types",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "pdb-public+unityplayer-resolver",
+      "export_name": "rBhEmdGLDTzp3KK0cG8SBbfqWPwUVtBECWefTI43tDIzOXzgsnwEsm4uw0SGQV0k",
+      "notes": "PDB public function and UnityPlayer resolver agree at RVA 0x669490. Unity 6 nested-type-table access is lazy: the wrapper verifies the caller token then iterates klass->nestedTypes (Il2CppClass offset 0xC8) over nested_type_count (0x128)."
+    },
+    {
+      "name": "il2cpp_class_get_field_from_name",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "pdb-public+unityplayer-resolver",
+      "export_name": "TgzlLpLLm5XkB8Loqvdaf0nq9N3uaStlLvyc3YxqsQyiuR5wBNg0Skzb3il8wqLE",
+      "notes": "PDB public function and UnityPlayer resolver agree at RVA 0x6695B0. The wrapper verifies the caller token then forwards (klass, name) to the field-by-name lookup over klass->fields (Il2CppClass offset 0x80) / field_count (0x124)."
+    },
+    {
+      "name": "il2cpp_class_get_method_from_name",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "pdb-public+unityplayer-resolver",
+      "export_name": "TPuHIoi3Ubc7KH75XuIUkfOZcyHaOJBU0udXPbq8Uvevm4IMkozgaeyXbEFjQiol",
+      "notes": "PDB public function and UnityPlayer resolver agree at RVA 0x6696B0. Unity 6 public signature is (Il2CppClass*, const char*, int); the export is a 4-arg wrapper that verifies the caller token then forwards (klass, name, argsCount) to the method-table lookup over klass->methods (Il2CppClass offset 0x88) / method_count (0x120). The game shifts this anchor up one from the stock header (header 47 -> anchor 46); the 0x669740 anchor the stock header names il2cpp_class_get_name is actually il2cpp_type_get_name_chunked, and klass->name is returned by the 0x669710 anchor."
+    },
+    {
+      "name": "il2cpp_domain_assembly_open",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "pdb-public+unityplayer-resolver",
+      "export_name": "NDTY9WrayqvZU4ChhjfwjBcH3kyOGBChLGkpSUSWzk8gwVUprjNcS6WtAm5ZyMD6",
+      "notes": "PDB public function and UnityPlayer resolver agree at RVA 0x669C20. The game's il2cpp rotates the three domain APIs (assembly_open, get_assemblies, domain_get), so the resolver slot the stock header names il2cpp_domain_get is actually the assembly_open thunk (mov rcx,rdx; jmp Assembly::Load). resolve_image resolves images by name through this entry; find_class_any_image enumerates via il2cpp_domain_get_assemblies with a null domain."
+    },
+    {
+      "name": "il2cpp_domain_get_assemblies",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "pdb-public+unityplayer-resolver",
+      "export_name": "PoooUmywAs79C6khzjxxXAyOT0YGZ2yWQbsiGFEeUrLz9W0EcXAppgjxZKE3x2HI",
+      "notes": "PDB public function and UnityPlayer resolver agree at RVA 0x669C30. The simple size/return body (vector size -> *size, begin -> return), one slot before the guarded domain entry."
+    },
+    {
+      "name": "il2cpp_field_get_value_object",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "pdb-public+unityplayer-resolver",
+      "export_name": "zq5XjcoVuAbGWooUYAqxerRKlgDOgSlnvHcEErF0IJ1yITLTyi0mJEonIvLdJKPL",
+      "notes": "PDB public function and UnityPlayer resolver agree at RVA 0x66A0E0. Unity 6 public signature is (FieldInfo*, Il2CppObject*)."
+    },
+    {
+      "name": "il2cpp_field_static_get_value",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "pdb-public+unityplayer-resolver",
+      "export_name": "Ptj2DxAzKTsAX6Jwy6de3QCeotKV92zHVO4t9OmW53HJdk3rYrZSMLfh0fOjXPzS",
+      "notes": "PDB public function and UnityPlayer resolver agree at RVA 0x66A150."
+    },
+    {
+      "name": "il2cpp_field_static_set_value",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "pdb-public+unityplayer-resolver",
+      "export_name": "qUPjbqwTTrj9j3bezs7ScR4jIXD4ac9qEZpsEUpH4f8vCg76eKUESRPM0FKoWCTR",
+      "notes": "PDB public function and UnityPlayer resolver agree at RVA 0x66A160."
+    },
+    {
+      "name": "il2cpp_object_new",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "pdb-public+unityplayer-resolver",
+      "export_name": "fPXTBPnJqX6WmghlHbxWbBSCQxuDlr9RQNga2RXuQuAbHeJY55BpBldP6vdduTy8",
+      "notes": "PDB public function and UnityPlayer resolver agree at RVA 0x66ABD0."
+    },
+    {
+      "name": "il2cpp_runtime_class_init",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "pdb-public+unityplayer-resolver",
+      "export_name": "UYQGidsC7oEdQAMTx6Hef93VEA6wetyUoilgRiLcw2AyYbHj8JzHLCO444bSg5xN",
+      "notes": "PDB public function and UnityPlayer resolver agree at RVA 0x66ACB0."
+    },
+    {
+      "name": "il2cpp_string_new",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "pdb-public+unityplayer-resolver",
+      "export_name": "mmT3bQHRfPV30m445RYFtdj2UvN26koA3BbXLduxzd1s2oEOjxXosmTkd1iQcOV5",
+      "notes": "PDB public function and UnityPlayer resolver agree at RVA 0x66ACF0."
+    },
+    {
+      "name": "il2cpp_type_get_object",
+      "module": "GameAssembly.dll",
+      "kind": "function",
+      "resolver": "export",
+      "rva": null,
+      "patterns": [],
+      "required": true,
+      "fallback": "export",
+      "resolution_order": [
+        "export"
+      ],
+      "source": "pdb-public+unityplayer-resolver",
+      "export_name": "wJvT06ZOK6ooOHBYO1o3AH0GjwQ2ZnoEdRbhdw4OhhGl5vXMSKmlq3d2TYKEp7Zw",
+      "notes": "PDB public function and UnityPlayer resolver agree at RVA 0x66AEC0."
+    },
+    {
+      "name": "be_service_check",
+      "module": "UnityPlayer.dll",
+      "kind": "function",
+      "resolver": "native",
+      "rva": "0x104E830",
+      "patterns": [
+        "48 89 5C 24 20 56 48 83 EC 60 48 8B D9"
+      ],
+      "required": false,
+      "fallback": "pattern",
+      "resolution_order": [
+        "native",
+        "pattern"
+      ],
+      "source": "unityplayer-text-call-sites",
+      "notes": "Re-derived for Unity 6 from UnityPlayer.dll's readable (unencrypted) .text, not carried over from any legacy build. Located by the OpenSCManagerA/OpenServiceA import call sites (0x104E852 / 0x104E8F4); the 12-byte prologue pattern matches exactly once in .text, at RVA 0x104E830. The body runs a 9-iteration XOR loop decrypting the literal 'BEService', calls OpenServiceA with SERVICE_QUERY_STATUS (4), then compares GetLastError against 0x424 (ERROR_SERVICE_DOES_NOT_EXIST) at 0x104E911. The launcher overwrites the entry with mov al,1; ret (B0 01 C3) to report 'service OK'. This is the only launcher-side BattlEye patch: UnityPlayer is a static import mapped at the parked entry point and its .text is plaintext, so the byte check passes. GameAssembly-side BE targets are still encrypted when the launcher reads them and are resolved in-process after il2cpp decryption, so they are deliberately not declared here."
+    }
+  ]
+}

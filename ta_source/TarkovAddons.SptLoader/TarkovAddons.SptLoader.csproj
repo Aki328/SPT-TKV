@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!--
+      BepInXDX (the BepInEx 6 fork SPT ships) targets net10.0 for its IL2CPP
+      runtime, so this plugin must not out-version the CoreCLR doorstop boots.
+      -->
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>TarkovAddons.SptLoader</AssemblyName>
+    <RootNamespace>TarkovAddons.SptLoader</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <Version>1.0.0</Version>
+    <Description>Loads the native TarkovAddons.dll into the SPT client.</Description>
+    <!-- A plugin, not an app: nothing here should be copied to output except the
+         one DLL we build. The BepInEx/Il2CppInterop references are already present
+         in the game's BepInEx/core folder. -->
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      BepInExCoreDir points at the SPT install's BepInEx/core folder (or any
+      equivalent that holds these assemblies). The SPT build passes it
+      explicitly; without it the references resolve to nothing and the build
+      fails fast rather than silently compiling against the wrong API.
+      -->
+    <Reference Include="BepInEx.Core">
+      <HintPath>$(BepInExCoreDir)/BepInEx.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx.Unity.IL2CPP">
+      <HintPath>$(BepInExCoreDir)/BepInEx.Unity.IL2CPP.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Il2CppInterop.Runtime">
+      <HintPath>$(BepInExCoreDir)/Il2CppInterop.Runtime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Il2CppInterop.Common">
+      <HintPath>$(BepInExCoreDir)/Il2CppInterop.Common.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

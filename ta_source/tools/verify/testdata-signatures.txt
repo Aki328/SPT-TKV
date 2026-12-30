@@ -1,0 +1,11 @@
+TarkovAddons/module/hideout_reflection.h:1655:14: error: «game_items» не был декларирован
+TarkovAddons/module/impl/../quest_esp.h:156:17: error: «quest_select» was not declared in this scope; did you mean «quest_search»?
+TarkovAddons/module/impl/ItemModule.h:366:302: error: expected unqualified-id before «,» token
+TarkovAddons/module/impl/ItemModule.h:366:5: error: «SelectValue» не является именем типа
+TarkovAddons/module/impl/QuestModule.h:38:59: error: expected unqualified-id before «,» token
+TarkovAddons/module/impl/HideoutModule.cpp:375:53: error: некорректный аргумент шаблона 1
+TarkovAddons/module/impl/ChamsModule.cpp:13:30: error: в классе «ChamsModule» нет поля с именем «include_scope»
+TarkovAddons/dllmain.cpp:4:10: warning: no header providing "Exploit" is directly included
+TarkovAddons/module/hideout_reflection.h:372:16: error: invalid «static_cast» from type «void* const» to type «Il2CppObject* (*)(Il2CppObject*)»
+In file included from TarkovAddons/module/impl/EspModule.h:38:
+TarkovAddons/module/impl/ChamsModule.h:28:5: error: «CheckboxValue» не является именем типа

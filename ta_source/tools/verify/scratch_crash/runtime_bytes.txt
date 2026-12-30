@@ -1,0 +1,6 @@
+regions: 5470
+thunk 50B280: NOT in any dumped region
+jmp target 5021A0: NOT in any dumped region
+wrapper 3A32A80: region 0x7ffd86782a08+0x100, file off 0x18bd07a
+  bytes: 48 83 ec 38 49 8b 41 20 4c 8b 88 c0 00 00 00 49 8b 81 10 01 00 00 41 b1 02 48 89 44 24 20 e8 2d 41 99 fd 48 83 c4 38 c3 cc cc cc cc cc cc cc cc 40 57 48 83 ec 20 80 3d cc 1e 50 02 00 48 8b f9
+thunk 50B300: NOT in any dumped region

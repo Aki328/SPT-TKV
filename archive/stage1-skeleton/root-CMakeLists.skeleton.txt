@@ -1,0 +1,52 @@
+cmake_minimum_required(VERSION 3.20)
+project(TarkovAddons LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
+
+add_compile_definitions(
+    WIN32_LEAN_AND_MEAN NOMINMAX
+    TRACY_ENABLE=1
+    _CRT_SECURE_NO_WARNINGS
+    # Offline-lab feature gates.  The reconstructed source does not expose the
+    # original menu implementation, so keep these switches explicit and
+    # deterministic instead of relying on runtime string filtering.
+    TA_ENABLE_FORCE_COMPLETE=0
+    TA_SHOW_ACKNOWLEDGEMENTS=0
+    TA_HIDE_CONSOLE=1
+)
+
+# stage2: TarkovAddons.dll (il2cpp in-process addon)
+file(GLOB TA_CORE    CONFIGURE_DEPENDS ta_source/TarkovAddons/core/*.cpp)
+file(GLOB TA_HOOKS   CONFIGURE_DEPENDS ta_source/TarkovAddons/hooks/*.cpp)
+file(GLOB TA_RENDER  CONFIGURE_DEPENDS ta_source/TarkovAddons/render/*.cpp)
+file(GLOB TA_MAPS    CONFIGURE_DEPENDS ta_source/TarkovAddons/maps/*.cpp)
+file(GLOB TA_UI      CONFIGURE_DEPENDS ta_source/TarkovAddons/ui/*.cpp)
+file(GLOB TA_MODULES CONFIGURE_DEPENDS ta_source/TarkovAddons/module/impl/*.cpp)
+
+add_library(TarkovAddons SHARED
+    ta_source/TarkovAddons/dllmain.cpp
+    ${TA_CORE} ${TA_HOOKS} ${TA_RENDER} ${TA_MAPS} ${TA_UI} ${TA_MODULES}
+)
+target_include_directories(TarkovAddons PRIVATE
+    ta_source/TarkovAddons
+    ta_source/TarkovAddons/external/imgui
+    ta_source/TarkovAddons/external/safetyhook/include
+    ta_source/TarkovAddons/external/zydis/include
+    ta_source/TarkovAddons/external/tracy/public
+)
+target_link_libraries(TarkovAddons PRIVATE
+    winhttp ws2_32 dxgi d3d11 d3dcompiler imm32 secur32 dbghelp shell32 advapi32 user32
+)
+
+# The old stage1 launcher-bypass reconstruction is intentionally not part of
+# the default offline build.  Injection is owned by launcher/OfflineLauncher.cs
+# and happens after the game process is created.  Keep the legacy target
+# opt-in for archaeology only; the remaining source files are not present in
+# this skeleton checkout.
+option(TA_BUILD_LEGACY_STAGE1 "Build the legacy pre-launch stage1 DLL" OFF)
+if(TA_BUILD_LEGACY_STAGE1)
+    add_library(TarkovLauncherBypass SHARED launcher_bypass/dllmain.cpp)
+    target_link_libraries(TarkovLauncherBypass PRIVATE ntdll shlwapi)
+endif()

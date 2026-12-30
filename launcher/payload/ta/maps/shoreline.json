@@ -1,0 +1,137 @@
+{
+    "id":  "shoreline",
+    "aliases":  [
+                    "Shoreline",
+                    "shoreline"
+                ],
+    "svg":  "shoreline.svg",
+    "svg_layer":  "Ground_Level",
+    "projection":  "tarkov",
+    "coordinate_rotation":  180,
+    "bounds_corners":  [
+                           [
+                               504,
+                               -415
+                           ],
+                           [
+                               -1056,
+                               618
+                           ]
+                       ],
+    "tile_path":  "https://assets.tarkov.dev/maps/shoreline/main_summer/{z}/{x}/{y}.png",
+    "min_zoom":  2,
+    "max_zoom":  6,
+    "transform":  [
+                      0.16,
+                      83.2,
+                      0.16,
+                      111.1
+                  ],
+    "first_floor_layer":  "First_Floor",
+    "overlay_layers":  [
+                           {
+                               "name":  "Underground",
+                               "extents":  [
+                                               {
+                                                   "height_min":  -1000,
+                                                   "height_max":  -5,
+                                                   "areas":  [
+                                                                 {
+                                                                     "min_x":  -237,
+                                                                     "max_x":  -137,
+                                                                     "min_z":  -104,
+                                                                     "max_z":  -68,
+                                                                     "label":  "West Wing"
+                                                                 },
+                                                                 {
+                                                                     "min_x":  -268,
+                                                                     "max_x":  -234,
+                                                                     "min_z":  -163,
+                                                                     "max_z":  -134,
+                                                                     "label":  "Admin"
+                                                                 }
+                                                             ]
+                                               }
+                                           ],
+                               "svg_layer":  "Underground_Level"
+                           },
+                           {
+                               "name":  "2nd Floor",
+                               "extents":  [
+                                               {
+                                                   "height_min":  -1,
+                                                   "height_max":  2
+                                               }
+                                           ],
+                               "svg_layer":  "Second_Floor"
+                           },
+                           {
+                               "name":  "3rd Floor",
+                               "extents":  [
+                                               {
+                                                   "height_min":  2,
+                                                   "height_max":  1000
+                                               }
+                                           ],
+                               "svg_layer":  "Third_Floor"
+                           }
+                       ],
+    "static_markers": [
+        {"text": "Mountain Bunker", "category": "Secret", "position": {"x": -390.956024, "y": -2.55000019, "z": -385.721}},
+        {"text": "HEP Station Storage Room", "category": "LockedDoor", "position": {"x": -220.38063, "y": -33.858, "z": 185.880585}},
+        {"text": "HEP Station Storage Room", "category": "LockedDoor", "position": {"x": -220.703171, "y": -33.8470345, "z": 193.687332}},
+        {"text": "SMW Car", "category": "LockedDoor", "position": {"x": 157.352051, "y": -47.3859329, "z": 133.891}},
+        {"text": "Cottage Back Door", "category": "LockedDoor", "position": {"x": 102.532318, "y": -47.2590027, "z": 102.731339}},
+        {"text": "West Wing Room 203", "category": "LockedDoor", "position": {"x": -229.608261, "y": 0.137084961, "z": -92.90662}},
+        {"text": "West Wing Room 216", "category": "LockedDoor", "position": {"x": -179.379257, "y": 0.137084961, "z": -80.91263}},
+        {"text": "West Wing Room 306", "category": "LockedDoor", "position": {"x": -216.905258, "y": 3.03088379, "z": -92.90662}},
+        {"text": "West Wing Room 220", "category": "LockedDoor", "position": {"x": -166.686264, "y": 0.137084961, "z": -80.91263}},
+        {"text": "East Wing Room 206", "category": "LockedDoor", "position": {"x": -285.857239, "y": 0.134880066, "z": -92.88861}},
+        {"text": "East Wing Room 205", "category": "LockedDoor", "position": {"x": -281.692261, "y": 0.134880066, "z": -92.88861}},
+        {"text": "East Wing Room 313", "category": "LockedDoor", "position": {"x": -313.835754, "y": 3.02988434, "z": -84.47537}},
+        {"text": "Utility Room", "category": "LockedDoor", "position": {"x": -142.583267, "y": 3.05788422, "z": -79.9176}},
+        {"text": "West Wing Room 218", "category": "LockedDoor", "position": {"x": -173.983749, "y": 0.137084961, "z": -84.50137}},
+        {"text": "East Wing Room 328", "category": "LockedDoor", "position": {"x": -357.303284, "y": 3.02988434, "z": -79.9165955}},
+        {"text": "East Wing Room 226", "category": "LockedDoor", "position": {"x": -351.9118, "y": 0.134880066, "z": -84.47537}},
+        {"text": "East Wing Office 107", "category": "LockedDoor", "position": {"x": -333.767029, "y": -2.70200348, "z": -79.95798}},
+        {"text": "West Wing Room 205", "category": "LockedDoor", "position": {"x": -221.073288, "y": 0.137084961, "z": -92.90662}},
+        {"text": "East Wing Room 222", "category": "LockedDoor", "position": {"x": -343.3838, "y": 0.134880066, "z": -84.47537}},
+        {"text": "West Wing Room 112", "category": "LockedDoor", "position": {"x": -189.173019, "y": -2.69580078, "z": -85.4490051}},
+        {"text": "West Wing Room 104", "category": "LockedDoor", "position": {"x": -157.433029, "y": -2.69580078, "z": -85.4490051}},
+        {"text": "West Wing Room 219", "category": "LockedDoor", "position": {"x": -170.853256, "y": 0.137084961, "z": -80.91263}},
+        {"text": "East Wing Room 308", "category": "LockedDoor", "position": {"x": -294.3863, "y": 3.02988434, "z": -92.88861}},
+        {"text": "East Wing Room 310", "category": "LockedDoor", "position": {"x": -303.411255, "y": 3.02988434, "z": -81.46161}},
+        {"text": "West Wing Room 301", "category": "LockedDoor", "position": {"x": -229.202621, "y": 3.03088379, "z": -100.151733}},
+        {"text": "West Wing Room 222", "category": "LockedDoor", "position": {"x": -161.293747, "y": 0.137084961, "z": -84.50137}},
+        {"text": "Utility Room", "category": "LockedDoor", "position": {"x": -142.583267, "y": 0.164085388, "z": -79.9176}},
+        {"text": "East Wing Room 306", "category": "LockedDoor", "position": {"x": -285.857239, "y": 3.02988434, "z": -92.88861}},
+        {"text": "Utility Room", "category": "LockedDoor", "position": {"x": -360.193237, "y": 3.04288483, "z": -79.8936157}},
+        {"text": "East Wing Room 316", "category": "LockedDoor", "position": {"x": -323.389282, "y": 3.02988434, "z": -80.8936157}},
+        {"text": "East Wing Room 314", "category": "LockedDoor", "position": {"x": -317.992737, "y": 3.02988434, "z": -84.47537}},
+        {"text": "East Wing Sanitar's Office", "category": "LockedDoor", "position": {"x": -323.547, "y": -2.70200348, "z": -79.961}},
+        {"text": "West Wing Room 223", "category": "LockedDoor", "position": {"x": -165.451767, "y": 0.137084961, "z": -84.50137}},
+        {"text": "Voron's hideout", "category": "LockedDoor", "position": {"x": -240.23, "y": -40.66, "z": 197.64}}
+    ],
+    "labels": [
+        {"text": "Resort", "position": {"x": -252, "y": -3, "z": -71.2}},
+        {"text": "Power Station", "position": {"x": -215.8, "y": 0, "z": 178.4}},
+        {"text": "Gas Station", "position": {"x": -189.3, "y": 0, "z": 420}},
+        {"text": "Weather Station", "position": {"x": -496, "y": 0, "z": 257}},
+        {"text": "Radio Tower", "position": {"x": -708.9, "y": 0, "z": 93.9}},
+        {"text": "Swamp", "position": {"x": 326, "y": 0, "z": -118.5}},
+        {"text": "Village", "position": {"x": 418.4, "y": 0, "z": 118}},
+        {"text": "Cabins", "position": {"x": 288, "y": 0, "z": 144}},
+        {"text": "Cottages", "position": {"x": 128, "y": 0, "z": 93}},
+        {"text": "Tank Bridge", "position": {"x": -355, "y": 0, "z": 188}},
+        {"text": "Pier", "position": {"x": -338.6, "y": 0, "z": 525}},
+        {"text": "Scav Island", "position": {"x": 216, "y": 0, "z": 424}},
+        {"text": "Bus Stop", "position": {"x": -96, "y": 0, "z": -6}},
+        {"text": "Construction", "position": {"x": 52, "y": 0, "z": 134}},
+        {"text": "Bunker", "position": {"x": -153, "y": 0, "z": -290}},
+        {"text": "Crane", "position": {"x": -625, "y": 0, "z": 484}},
+        {"text": "Scav Farm", "position": {"x": -622, "y": 0, "z": -202}},
+        {"text": "West Wing", "position": {"x": -171, "y": -3, "z": -83}},
+        {"text": "East Wing", "position": {"x": -329, "y": -3, "z": -83}},
+        {"text": "Admin", "position": {"x": -252, "y": -3, "z": -146}}
+    ]
+}
